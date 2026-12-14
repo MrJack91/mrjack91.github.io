@@ -92,6 +92,8 @@ sudo systemctl list-dependencies --all --reverse systemd-telegram@<unit>.service
 
 Für den eigenen Desktop-Rechner gibt es den [journalctl-notifier](https://github.com/MrJack91/shell-scripts/tree/main/journalctl-notifier). Er überwacht nicht einen bestimmten Service, sondern das ganze Journal. Jede neue Meldung ab einer bestimmten Priorität erscheint per `notify-send` als Popup.
 
+> Hinweis: Das Repo `shell-scripts` ist privat. Dieser Blog ist vor allem als Notiz für mich gedacht. Wer Zugriff möchte, meldet sich gerne via GitHub bei mir ([MrJack91](https://github.com/MrJack91)).
+
 * Kern ist `journalctl -p ${ERROR_LEVEL} -f -n 0 -o json`. Mit `jq` werden Absender (`SYSLOG_IDENTIFIER`), Zeit und Meldung ausgelesen.
 * Er läuft als User-Service mit Template `journalctl-notifier@.service`. Die Instanz wählt die Config `~/.config/journalctl-notifier/<instanz>.conf`:
 

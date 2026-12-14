@@ -65,3 +65,5 @@ DisableLockWorkstation (DWORD 32-Bit) = 1
 
 * AHK-Skript: [caps-vim-v7-not-layers.ahk](https://github.com/MrJack91/git-journal/blob/master/keyboard/caps-vim-v7-not-layers.ahk)
 * Gleiches Layout für Linux (kanata) und Mac (Karabiner): [git-journal/keyboard](https://github.com/MrJack91/git-journal/tree/master/keyboard)
+
+> Hinweis: Das Repo `git-journal` ist privat. Dieser Blog ist vor allem als Notiz für mich gedacht. Wer Zugriff möchte, meldet sich gerne via GitHub bei mir ([MrJack91](https://github.com/MrJack91)).

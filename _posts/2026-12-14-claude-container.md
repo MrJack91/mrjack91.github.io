@@ -12,6 +12,8 @@ excerpt_separator: <!--end_excerpt-->
 
 Repo: [MrJack91/claude-container](https://github.com/MrJack91/claude-container)
 
+> Hinweis: Das Repo ist privat. Dieser Blog ist vor allem als Notiz für mich gedacht. Wer Zugriff möchte, meldet sich gerne via GitHub bei mir ([MrJack91](https://github.com/MrJack91)).
+
 ## Warum
 
 * Claude soll Befehle frei ausführen können, ohne Zugriff auf den restlichen Host.
