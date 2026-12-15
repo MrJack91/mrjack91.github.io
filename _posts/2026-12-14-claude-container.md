@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "cld: Claude Code im Projekt-Container mit tmux"
-categories: ai, claude, docker, tmux, cli
+categories: ai, claude, docker, tmux, cli, ai-generated
 published: true
 excerpt_separator: <!--end_excerpt-->
 ---
@@ -64,3 +64,5 @@ Dev-Server im Container müssen auf `0.0.0.0` lauschen, sonst kommt vom Host nic
 cld -p 3000 -p 8080:80
 cld -p 127.0.0.1:5173:5173   # nur lokal erreichbar
 ```
+
+> Dieser Beitrag wurde mit AI (Claude) erstellt und von mir geprüft.

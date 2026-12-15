@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Tastatur: Handgelenk schonen mit einem CapsLock-Layer"
-categories: keyboard, ergonomie, autohotkey, windows, vim
+categories: keyboard, ergonomie, autohotkey, windows, vim, ai-generated
 published: true
 excerpt_separator: <!--end_excerpt-->
 ---
@@ -67,3 +67,5 @@ DisableLockWorkstation (DWORD 32-Bit) = 1
 * Gleiches Layout für Linux (kanata) und Mac (Karabiner): [git-journal/keyboard](https://github.com/MrJack91/git-journal/tree/master/keyboard)
 
 > Hinweis: Das Repo `git-journal` ist privat. Dieser Blog ist vor allem als Notiz für mich gedacht. Wer Zugriff möchte, meldet sich gerne via GitHub bei mir ([MrJack91](https://github.com/MrJack91)).
+
+> Dieser Beitrag wurde mit AI (Claude) erstellt und von mir geprüft.
