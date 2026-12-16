@@ -212,6 +212,8 @@ const NAV={
  nn:{t:'Snap ←',c:'win',d:'Win+←: Fenster links andocken.',p:[1,'Super+← (unter Windows Win+←)','Fn+Ctrl+← (macOS 15+)']},
  m:{t:'Snap →',c:'win',d:'Win+→: Fenster rechts andocken.',p:[1,'Super+→ (unter Windows Win+→)','Fn+Ctrl+→ (macOS 15+)']},
  comma:{t:'Max',c:'win',d:'Win+↑: Fenster maximieren.',p:[1,'Super+↑ (unter Windows Win+↑)','Fn+Ctrl+F: Füllen (macOS 15+)']},
+ n2:{t:'Rad ↑',c:'move',d:'Mausrad hoch, halten = weiterscrollen. Scrollt das Fenster unter dem Mauszeiger.'},
+ n3:{t:'Rad ↓',c:'move',d:'Mausrad runter, halten = weiterscrollen. Scrollt das Fenster unter dem Mauszeiger.'},
  n7:{t:'⇧Wort←',c:'sel',d:'Shift+Ctrl+←: Wort rückwärts markieren.',p:[1,1,'Shift+Opt+←']},
  n8:{t:'⇧Wort→',c:'sel',d:'Shift+Ctrl+→: Wort vorwärts markieren.',p:[1,1,'Shift+Opt+→']},
  space:{t:'⏎ Enter',c:'enter',d:'Enter (mit Shift: Shift+Enter).'},
@@ -220,7 +222,7 @@ const NAV={
 };
 const LAYERS={
  base:{m:BASE,plat:true,h:'Basis',d:'Ohne gehaltene Taste. Physische Pfeile, Pos1/Ende, Bild↑/↓, Backspace und Enter sind auf allen Systemen gesperrt, damit die Hand auf der Grundreihe bleibt. Am Mac als eigene Karabiner-Regel, einzeln abschaltbar.'},
- nav:{m:NAV,plat:true,h:'Caps gehalten',d:'Hold-Layer: aktiv, solange Caps gedrückt ist oder Caps+C den Lock eingeschaltet hat. Frei: P, ö, ä, Ziffern ausser 7/8. Mit ≠ markierte Tasten senden auf dem gewählten System eine andere Kombination.'}
+ nav:{m:NAV,plat:true,h:'Caps gehalten',d:'Hold-Layer: aktiv, solange Caps gedrückt ist oder Caps+C den Lock eingeschaltet hat. Frei: P, ö, ä, Ziffern ausser 2/3/7/8. Mit ≠ markierte Tasten senden auf dem gewählten System eine andere Kombination.'}
 };
 let L='nav',P=0,sel='caps';
 const kb=document.getElementById('kb'),info=document.getElementById('info'),li=document.getElementById('layerinfo');
@@ -263,7 +265,7 @@ if(!LAYERS[L].m[sel])sel='caps';
 draw();
 
 const GROUPS=[
- ['move','Bewegen',[['H J K L','Pfeile ← ↓ ↑ →'],['W B','Wort vor / zurück'],['U I','Zeilenanfang / Zeilenende'],['O Z','Page Up / Page Down'],['G','Dateiende'],['G G','Dateianfang']]],
+ ['move','Bewegen',[['H J K L','Pfeile ← ↓ ↑ →'],['W B','Wort vor / zurück'],['U I','Zeilenanfang / Zeilenende'],['O Z','Page Up / Page Down'],['2 3','Mausrad hoch / runter'],['G','Dateiende'],['G G','Dateianfang']]],
  ['del','Löschen',[['Caps tippen','Backspace',1],['X','Zeichen vorwärts'],['A','Wort rückwärts'],['< .','Wort vorwärts'],['D D','Ganze Zeile'],['D W','Wort vorwärts'],['D E','Bis Zeilenende']]],
  ['sel','Markieren',[['F','Visual ein/aus: Bewegungen markieren, bis Caps losgelassen wird'],['S E','Bis Zeilenanfang / Zeilenende'],['7 8','Wort rückwärts / vorwärts']]],
  ['enter','Enter',[['R Leertaste','Enter'],['T AltGr','Shift+Enter'],['V','Ctrl+Enter (Mac: Cmd+Enter)']]],
@@ -275,7 +277,7 @@ document.getElementById('groups').innerHTML=GROUPS.map(([c,h,rows])=>`<div class
 const TODO=[
  ['Rechtes Shift und Ctrl sperren','Mit der Visual-Taste ist rechtes Shift beim Markieren nicht mehr nötig. Entlastet den rechten kleinen Finger.'],
  ['Caps+A in Terminal und tmux','Ctrl+Backspace löscht dort kein Wort. Im Windows Terminal Ctrl+W senden (AHK), unter Linux eine tmux-Bindung.'],
- ['Maus-Layer','Taste halten: HJKL bewegt den Mauszeiger, Leertaste klickt. Für kurze Klicks.'],
+ ['Maus-Layer','Taste halten: HJKL bewegt den Mauszeiger, Leertaste klickt. Für kurze Klicks; Scrollen geht mit Caps+2/3.'],
  ['Alt+Tab ohne eingeklappten Daumen','Den Umschalter auf eine freie Taste im Caps-Layer legen, z. B. P oder ö.'],
  ['Grundreihen-Layer','Falls der linke kleine Finger Probleme macht: F halten statt Caps. Dann unter Windows Kanata statt AHK.']
 ];
