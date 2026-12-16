@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Keyboard-Belegung</title>
-<meta name="claude:search" content="Interaktive Übersicht einer CH-QWERTZ-Tastaturbelegung mit CapsLock-Navigations-Layer im Vim-Stil (HJKL-Pfeile, Wortsprünge, Löschen, Enter-Varianten). Ebenen und Plattformen (Windows, Linux, macOS) lassen sich umschalten; jede Taste zeigt ihre Funktion. Dazu Visual-Modus und Layer-Lock, ein Vergleich von Layer-Varianten mit Anzahl gleichzeitig gedrückter Tasten und offene Ideen.">
+<meta name="claude:search" content="Interaktive Übersicht einer CH-QWERTZ-Tastaturbelegung mit CapsLock-Navigations-Layer im Vim-Stil (HJKL-Pfeile, Wortsprünge, Löschen, Enter-Varianten). Ebenen und Plattformen (Windows, Linux, macOS) lassen sich umschalten; jede Taste zeigt ihre Funktion. Dazu eine Kurzübersicht nach Funktion, die Unterschiede zwischen den Systemen und offene Ideen.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
 <style>
@@ -57,11 +57,8 @@ button:focus-visible,.k:focus-visible{outline:3px solid var(--warn);outline-offs
 .k[data-c=hold]{background:var(--hold);border-color:var(--hold)}.k[data-c=hold] .a,.k[data-c=hold] .p{color:var(--bg)}
 .k[data-c=off]{background:repeating-linear-gradient(135deg,var(--key) 0 6px,color-mix(in srgb,var(--mute) 22%,var(--key)) 6px 8px)}
 .k[data-c=off] .a{color:var(--mute);font-weight:500}
-.k[data-c=old]{opacity:.55;border-style:dashed}
 .k.missing{opacity:.35;filter:grayscale(1)}
 .k.diff::after{content:"≠";position:absolute;top:2px;right:6px;font:700 14px Inter;color:var(--misc)}
-.k.new{outline:2px dashed var(--ink);outline-offset:-4px}
-.k.new::after{content:attr(data-n);position:absolute;top:3px;right:5px;font:600 13px/1 Inter;background:var(--warn);color:#000;padding:1px 4px;border-radius:4px}
 .k.on{box-shadow:0 0 0 3px var(--cobi)}
 .strip{display:flex;gap:6px;margin-top:10px;align-items:center}
 .strip .k{flex:0 0 76px}
@@ -77,46 +74,27 @@ button:focus-visible,.k:focus-visible{outline:3px solid var(--warn);outline-offs
 .note{font-size:14px;color:var(--mute)}
 @media(max-width:760px){.detail{grid-template-columns:minmax(0,1fr)}}
 
-/* verdict */
-.verdict{background:var(--cob);color:#fff}
-.verdict h2{font-size:clamp(28px,4vw,40px);max-width:24ch}
-.verdict p{color:#e6ebff}
-.vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:20px}
-.vgrid div{background:rgba(255,255,255,.1);border-radius:12px;padding:16px}
-.vgrid h3{color:#fff}
-.vgrid p{margin:0;font-size:15px}
-
-/* chords */
-.ch-rows{display:grid;gap:10px}
-.cr{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.4fr) minmax(0,1.4fr);gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
-.cr.h{font-size:14px;color:var(--mute);padding:0 0 4px}
-.chips{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
-.chip{border:1px solid var(--keyb);background:var(--key);border-radius:6px;padding:2px 8px;font:600 14px "Space Grotesk",sans-serif}
-.chip.t{border-style:dashed;font-weight:500;color:var(--mute)}
-.n{font:700 28px/1 "Space Grotesk",sans-serif;width:30px;flex:none}
-.n.better{color:var(--enter)}
-.cr .why{font-size:14px;color:var(--mute);grid-column:1/-1;margin-top:-4px}
-@media(max-width:640px){.cr{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.cr>div:first-child{grid-column:1/-1;font-weight:600}.cr.h>div:first-child{display:none}}
+/* overview */
+.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:16px}
+.grp{background:var(--key);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.grp h3{color:var(--cc);margin-bottom:10px}
+.grp[data-c=move]{--cc:var(--move)}.grp[data-c=sel]{--cc:var(--sel)}.grp[data-c=del]{--cc:var(--del)}
+.grp[data-c=enter]{--cc:var(--enter)}.grp[data-c=win]{--cc:var(--win)}.grp[data-c=misc]{--cc:var(--misc)}
+.grp dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;align-items:baseline;font-size:15px}
+.grp dt{display:flex;gap:4px}.grp dd{margin:0}
+kbd{border:1px solid var(--keyb);background:var(--bg);border-radius:6px;padding:1px 7px;font:600 14px "Space Grotesk",Inter,sans-serif;white-space:nowrap}
 
 /* table */
 table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-weight:600;font-size:14px;color:var(--mute)}
-tr.rec td:first-child{font-weight:700}
-tr.rec{background:var(--zone)}
-.tag{display:inline-block;font-size:13px;font-weight:600;padding:1px 8px;border-radius:999px;background:var(--warn);color:#000}
 
 /* list */
 ol.todo{padding-left:0;list-style:none;display:grid;gap:12px;counter-reset:t;margin:0}
-ol.todo li{counter-increment:t;display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px 12px;background:var(--zone);border-radius:12px;padding:14px 16px}
+ol.todo li{counter-increment:t;display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px 12px;background:var(--key);border-radius:12px;padding:14px 16px}
 ol.todo li::before{content:counter(t);font:700 26px/1 "Space Grotesk",sans-serif;color:var(--cobi)}
 ol.todo p{margin:2px 0 0;font-size:15px}
 .zone{background:var(--zone)}
-.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
-@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
-pre{background:#0b0d12;color:#e9ecf5;border-radius:12px;padding:16px;font-size:14px;line-height:1.5;margin:0}
-.copy{font:600 15px Inter;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--keyb);background:var(--key);color:var(--ink);cursor:pointer;margin-bottom:10px}
-
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
 @media(prefers-reduced-motion:no-preference){.k{transition:box-shadow .12s}}
 </style>
@@ -127,8 +105,8 @@ pre{background:#0b0d12;color:#e9ecf5;border-radius:12px;padding:16px;font-size:1
 <header class="band">
   <div class="in">
     <h1>Keyboard-Belegung</h1>
-    <p>CapsLock-Nav-Layer auf CH-QWERTZ · Stand v8 (<code>caps-vim-v8.ahk</code>, <code>kanata/config.kbd</code>, <code>mac-karabiner/caps_nav.json</code>) · 16.12.2026</p>
-    <nav class="links scroll"><a href="#belegung">Belegung</a><a href="#fazit">Neu in v8</a><a href="#tasten">Gleichzeitige Tasten</a><a href="#varianten">Varianten</a><a href="#offen">Offen</a><a href="#plattformen">Plattformen</a></nav>
+    <p>CapsLock-Nav-Layer auf CH-QWERTZ für Windows, Linux und macOS</p>
+    <nav class="links"><a href="#belegung">Tastatur</a><a href="#uebersicht">Kurzübersicht</a><a href="#plattformen">Unterschiede</a><a href="#offen">Offene Ideen</a></nav>
   </div>
 </header>
 
@@ -157,61 +135,31 @@ pre{background:#0b0d12;color:#e9ecf5;border-radius:12px;padding:16px;font-size:1
   </div>
 </section>
 
-<section class="band verdict" id="fazit">
+<section class="band zone" id="uebersicht">
   <div class="in">
-    <h2>v8: Hold-Layer mit Visual-Taste und Lock</h2>
-    <p>Kein reiner Toggle-Layer: Jeder neue Zustand beendet sich von selbst, damit nichts mit Vim oder dem Terminal auseinanderläuft. Gleich auf Windows (AHK oder Kanata), Linux (Kanata) und macOS (Karabiner).</p>
-    <div class="vgrid">
-      <div><h3>F = Visual</h3><p>Caps halten, F antippen: Ab dann markieren H J K L, W B, U I, O Z und G. Endet beim Loslassen von Caps.</p></div>
-      <div><h3>C = Lock</h3><p>Layer bleibt aktiv, Caps darf los. Aus mit Caps-Tippen, Esc oder nach 5 s ohne Nav-Taste. Windows/AHK zeigt „NAV LOCK“ als Tooltip.</p></div>
-      <div><h3>E = Shift+End, Y = Undo</h3><p>E war doppelt mit W belegt und markiert jetzt bis Zeilenende (de bleibt). Y macht Undo mit einer Hand.</p></div>
-    </div>
+    <h2>Kurzübersicht</h2>
+    <p>Alle Tasten mit gehaltenem Caps, ausser „Caps tippen“.</p>
+    <div class="groups" id="groups"></div>
   </div>
 </section>
 
-<section class="band" id="tasten">
+<section class="band" id="plattformen">
   <div class="in">
-    <h2>Gleichzeitig gedrückte Tasten</h2>
-    <p>Höchstzahl gleichzeitig gehaltener Tasten pro Aktion. Gestrichelt = nur kurz angetippt, nicht gehalten.</p>
-    <div class="ch-rows" id="chords"></div>
-  </div>
-</section>
-
-<section class="band zone" id="varianten">
-  <div class="in">
-    <h2>Layer-Varianten im Vergleich</h2>
-    <div class="scroll">
-      <table class="stack">
-        <thead><tr><th>Variante</th><th>Max. gleichzeitig</th><th>Haltearbeit</th><th>Zustands-Risiko</th><th>Fazit</th></tr></thead>
-        <tbody id="vtab"></tbody>
-      </table>
-    </div>
-  </div>
-</section>
-
-<section class="band" id="offen">
-  <div class="in cols">
-    <div>
-      <h2>Noch offen</h2>
-      <ol class="todo" id="todo"></ol>
-    </div>
-    <div>
-      <h2>Dateien</h2>
-      <ol class="todo" id="files"></ol>
-    </div>
-  </div>
-</section>
-
-<section class="band zone" id="plattformen">
-  <div class="in">
-    <h2>Abweichungen zwischen den Systemen</h2>
-    <p>Funktion überall gleich; hier nur, wo sich die gesendete Tastenkombination oder das Verhalten unterscheidet.</p>
+    <h2>Unterschiede zwischen den Systemen</h2>
+    <p>Die Funktion ist überall gleich. Hier steht nur, was anders gesendet wird oder sich anders verhält.</p>
     <div class="scroll">
       <table class="stack">
         <thead><tr><th>Caps +</th><th>Windows (AHK)</th><th>Linux / Windows (Kanata)</th><th>macOS (Karabiner)</th></tr></thead>
         <tbody id="ptab"></tbody>
       </table>
     </div>
+  </div>
+</section>
+
+<section class="band zone" id="offen">
+  <div class="in">
+    <h2>Offene Ideen</h2>
+    <ol class="todo" id="todo"></ol>
   </div>
 </section>
 
@@ -227,15 +175,13 @@ const ROWS=[
 ];
 const STRIP=[['left','←'],['down','↓'],['up','↑'],['right','→'],['home','Pos1'],['end','Ende'],['pgup','Bild↑'],['pgdn','Bild↓']];
 const PN=['Windows (AHK)','Linux / Windows (Kanata)','macOS (Karabiner)'];
-const CAT={move:'Bewegung',sel:'Markieren',del:'Löschen',enter:'Enter',win:'Fenster',misc:'Sonstiges',hold:'Layer',off:'Gesperrt',old:'Heute (alt)'};
+const CAT={move:'Bewegung',sel:'Markieren',del:'Löschen',enter:'Enter',win:'Fenster',misc:'Sonstiges',hold:'Layer',off:'Gesperrt'};
 const off=(d)=>({t:'gesperrt',c:'off',d});
 
 const BASE={
  caps:{t:'⌫ / Nav',c:'hold',d:'Kurz tippen (unter 250 ms) = Backspace. Halten = Nav-Layer.'},
  bksp:off('Backspace physisch gesperrt: Caps antippen.'),
- ent:off('Enter physisch gesperrt: Caps+R oder Caps+Leertaste.'),ent2:off('Enter physisch gesperrt: Caps+R oder Caps+Leertaste.'),
- rsh:{t:'Idee: sperren',c:'old',d:'Aus der Ideenliste: rechtes Shift deaktivieren, damit der rechte kleine Finger nicht mehr nach aussen greift.',n:'Idee'},
- rctl:{t:'Idee: sperren',c:'old',d:'Aus der Ideenliste: rechtes Ctrl deaktivieren.',n:'Idee'}
+ ent:off('Enter physisch gesperrt: Caps+R oder Caps+Leertaste.'),ent2:off('Enter physisch gesperrt: Caps+R oder Caps+Leertaste.')
 };
 STRIP.forEach(([id])=>BASE[id]=off('Physische Navigationstaste gesperrt, um das Muskelgedächtnis auf den Caps-Layer umzustellen.'));
 
@@ -243,7 +189,7 @@ const NAV={
  caps:{t:'gehalten',c:'hold',d:'Nav-Layer aktiv, solange Caps gehalten wird. Im Lock beendet Caps-Tippen den Lock (kein Backspace).'},
  q:{t:'Caps ⇪',c:'misc',d:'CapsLock-Zustand ein/aus.'},
  w:{t:'Wort →',c:'move',d:'Ctrl+→ zum nächsten Wortanfang (Visual: markieren). Nach D: Wort vorwärts löschen (dw).',p:[1,1,'Opt+→']},
- e:{t:'⇧End',c:'sel',n:'neu',d:'Shift+End: bis Zeilenende markieren, Gegenstück zu S. Nach D: bis Zeilenende löschen (de).',p:[1,1,'Shift+Cmd+→']},
+ e:{t:'⇧End',c:'sel',d:'Shift+End: bis Zeilenende markieren, Gegenstück zu S. Nach D: bis Zeilenende löschen (de).',p:[1,1,'Shift+Cmd+→']},
  r:{t:'⏎',c:'enter',d:'Enter (mit Shift: Shift+Enter).'},
  t:{t:'⇧⏎',c:'enter',d:'Shift+Enter.'},
  z:{t:'PgDn',c:'move',d:'Page Down (Visual: markieren).'},
@@ -253,12 +199,14 @@ const NAV={
  a:{t:'⌫ Wort',c:'del',d:'Ctrl+Backspace: Wort rückwärts löschen. In tmux/byobu wirkungslos.',p:[1,1,'Opt+⌫']},
  s:{t:'⇧Home',c:'sel',d:'Shift+Home: bis Zeilenanfang markieren.',p:[1,1,'Shift+Cmd+←']},
  d:{t:'d…',c:'del',d:'Operator, die nächste Taste innerhalb 300 ms entscheidet: dd = Zeile löschen, dw = Wort vorwärts, de = bis Zeilenende.'},
- f:{t:'Visual',c:'sel',n:'neu',d:'Markier-Modus an/aus: H J K L, W B, U I, O Z und G senden zusätzlich Shift. Endet beim Loslassen von Caps.'},
+ f:{t:'Visual',c:'sel',d:'Markier-Modus an/aus: H J K L, W B, U I, O Z und G senden zusätzlich Shift. Endet beim Loslassen von Caps.'},
  g:{t:'g / gg',c:'move',d:'1× = Ctrl+End (Dateiende), 2× = Ctrl+Home (Dateianfang). Visual: markieren.',p:[1,1,'Cmd+↓ / Cmd+↑']},
  h:{t:'←',c:'move',d:'Pfeil links (Visual: markieren).'},j:{t:'↓',c:'move',d:'Pfeil runter (Visual: markieren).'},k:{t:'↑',c:'move',d:'Pfeil hoch (Visual: markieren).'},l:{t:'→',c:'move',d:'Pfeil rechts (Visual: markieren).'},
- y:{t:'Undo',c:'misc',n:'neu',d:'Ctrl+Z mit einer Hand. Auf QWERTZ liegt Z rechts oben.',p:[1,1,'Cmd+Z']},
+ y:{t:'Undo',c:'misc',d:'Ctrl+Z mit einer Hand. Auf QWERTZ liegt Z rechts oben.',p:[1,1,'Cmd+Z']},
+ lt:{t:'Wort ⌦',c:'del',d:'Ctrl+Delete: Wort vorwärts löschen. Gegenstück zu A direkt darüber.',p:[1,1,'Opt+Entf (auch auf §)']},
+ dot:{t:'Wort ⌦',c:'del',d:'Ctrl+Delete: Wort vorwärts löschen, mit der rechten Hand.',p:[1,1,'Opt+Entf']},
  x:{t:'Del',c:'del',d:'Zeichen vorwärts löschen.'},
- c:{t:'Lock',c:'hold',n:'neu',d:'Nav-Layer fixieren, Caps darf losgelassen werden. Aus mit Caps-Tippen, Esc oder nach 5 s ohne Nav-Taste.',p:['Tooltip „NAV LOCK“','ohne Anzeige; Auto-Aus nach 5 s ohne jede Taste','ohne Anzeige; Auto-Aus nur, wenn die letzte Taste eine Nav-Taste war']},
+ c:{t:'Lock',c:'hold',d:'Nav-Layer fixieren, Caps darf losgelassen werden. Aus mit Caps-Tippen, Esc oder nach 5 s ohne Nav-Taste.',p:['Tooltip „NAV LOCK“','ohne Anzeige; Auto-Aus nach 5 s ohne jede Taste','ohne Anzeige; Auto-Aus nur, wenn die letzte Taste eine Nav-Taste war']},
  v:{t:'^⏎',c:'enter',d:'Ctrl+Enter.',p:[1,1,'Cmd+Enter']},
  b:{t:'← Wort',c:'move',d:'Ctrl+← zum Wortanfang (Visual: markieren).',p:[1,1,'Opt+←']},
  nn:{t:'Snap ←',c:'win',d:'Win+←: Fenster links andocken.',p:[1,'Super+← (unter Windows Win+←)','Fn+Ctrl+← (macOS 15+)']},
@@ -272,7 +220,7 @@ const NAV={
 };
 const LAYERS={
  base:{m:BASE,plat:true,h:'Basis',d:'Ohne gehaltene Taste. Physische Pfeile, Pos1/Ende, Bild↑/↓, Backspace und Enter sind auf allen Systemen gesperrt, damit die Hand auf der Grundreihe bleibt. Am Mac als eigene Karabiner-Regel, einzeln abschaltbar.'},
- nav:{m:NAV,plat:true,h:'Caps gehalten (v8)',d:'Hold-Layer: aktiv, solange Caps gedrückt ist oder Caps+C den Lock eingeschaltet hat. Neu in v8 markiert. Frei: P, ö, ä, Ziffern ausser 7/8. Mit ≠ markierte Tasten senden auf dem gewählten System eine andere Kombination.'}
+ nav:{m:NAV,plat:true,h:'Caps gehalten',d:'Hold-Layer: aktiv, solange Caps gedrückt ist oder Caps+C den Lock eingeschaltet hat. Frei: P, ö, ä, Ziffern ausser 7/8. Mit ≠ markierte Tasten senden auf dem gewählten System eine andere Kombination.'}
 };
 let L='nav',P=0,sel='caps';
 const kb=document.getElementById('kb'),info=document.getElementById('info'),li=document.getElementById('layerinfo');
@@ -283,7 +231,6 @@ function keyHtml([id,cap,w=1]){
  if(v){
   attr=` data-c="${v.c}"`;a=v.t;
   if(usePlat){const s=pState(v,P);if(s==='no')cls+=' missing';if(s==='ch')cls+=' diff';}
-  if(v.n){cls+=' new';attr+=` data-n="${esc(v.n)}"`}
  }
  if(id===sel)cls+=' on';
  return `<button class="${cls}" style="--w:${w}" data-id="${id}"${attr} aria-label="${esc(cap)}${v?': '+esc(v.t):''}"><span class="p">${esc(cap)}</span><span class="a">${esc(a)}</span></button>`;
@@ -305,7 +252,7 @@ function showInfo(){
  if(LAYERS[L].plat){
   plats='<div class="plats">'+PN.map((n,i)=>{const s=v.p?v.p[i]:1;const t=s===1?'gleich':s===0?'fehlt':s;return `<div><b>${n}</b><span class="${pState(v,i)}">${esc(t)}</span></div>`}).join('')+'</div>';
  }
- info.innerHTML=`<div class="big">${L==='base'?'':'Caps'}${L==='base'?'':' + '}${esc(cap)} → ${esc(v.t)}</div><p class="note">${CAT[v.c]||''}${v.n?' · '+esc(v.n):''}</p><p>${esc(v.d)}</p>${plats}`;
+ info.innerHTML=`<div class="big">${L==='base'||sel==='caps'?'':'Caps + '}${esc(cap)} → ${esc(v.t)}</div><p class="note">${CAT[v.c]||''}</p><p>${esc(v.d)}</p>${plats}`;
 }
 kb.addEventListener('click',e=>{const b=e.target.closest('.k');if(!b)return;sel=b.dataset.id;draw();kb.querySelector(`[data-id="${sel}"]`)?.focus()});
 document.getElementById('layers').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;L=b.dataset.l;if(!LAYERS[L].m[sel])sel='caps';save();draw()});
@@ -315,51 +262,27 @@ try{const s=JSON.parse(localStorage.getItem('kb-view')||'null');if(s&&LAYERS[s.L
 if(!LAYERS[L].m[sel])sel='caps';
 draw();
 
-/* chords: [aktion, heute[[key,tap?]], vorschlag, warum] */
-const CH=[
- ['Cursor bewegen',[['Caps'],['H']],[['Caps'],['H']],'Gleich. Mit Lock: nur noch H (1 Taste), Caps nicht mehr halten.'],
- ['Zeichen markieren',[['Shift'],['Caps'],['L']],[['Caps'],['F',1],['L']],'F wird nur angetippt, danach markieren alle Bewegungen.'],
- ['Bis Zeilenende markieren',[['Shift'],['Caps'],['I']],[['Caps'],['E']],'E ist heute doppelt mit W belegt.'],
- ['Wortweise markieren',[['Caps'],['8']],[['Caps'],['F',1],['W']],'Caps+7/8 bleibt; mit Visual zusätzlich auf den gewohnten W/B.'],
- ['Rückgängig',[['Ctrl'],['Z']],[['Caps'],['Y']],'Gleich viele Tasten, aber eine Hand statt Ctrl links + Z rechts oben.'],
- ['20 Zeilen runter und markieren',[['Shift'],['Caps'],['J ×20']],[['J ×20']],'Mit Lock und Visual: Caps+C, F antippen, dann nur J. Keine Haltearbeit.']
+const GROUPS=[
+ ['move','Bewegen',[['H J K L','Pfeile ← ↓ ↑ →'],['W B','Wort vor / zurück'],['U I','Zeilenanfang / Zeilenende'],['O Z','Page Up / Page Down'],['G','Dateiende'],['G G','Dateianfang']]],
+ ['del','Löschen',[['Caps tippen','Backspace',1],['X','Zeichen vorwärts'],['A','Wort rückwärts'],['< .','Wort vorwärts'],['D D','Ganze Zeile'],['D W','Wort vorwärts'],['D E','Bis Zeilenende']]],
+ ['sel','Markieren',[['F','Visual ein/aus: Bewegungen markieren, bis Caps losgelassen wird'],['S E','Bis Zeilenanfang / Zeilenende'],['7 8','Wort rückwärts / vorwärts']]],
+ ['enter','Enter',[['R Leertaste','Enter'],['T AltGr','Shift+Enter'],['V','Ctrl+Enter (Mac: Cmd+Enter)']]],
+ ['win','Fenster',[['N M','Links / rechts andocken'],[',','Maximieren']]],
+ ['misc','Layer und Sonstiges',[['C','Lock: Layer bleibt ohne Caps aktiv. Aus mit Caps-Tippen, Esc oder nach 5 s Pause'],['Y','Undo'],['Q','CapsLock ein/aus']]]
 ];
-const chips=a=>a.map(([k,t])=>`<span class="chip${t?' t':''}">${esc(k)}</span>`).join('');
-const held=a=>a.filter(x=>!x[1]).length;
-document.getElementById('chords').innerHTML=`<div class="cr h"><div>Aktion</div><div>v7</div><div>v8</div></div>`+
- CH.map(([n,a,b,w])=>`<div class="cr"><div>${esc(n)}</div><div class="chips"><span class="n">${held(a)}</span>${chips(a)}</div><div class="chips"><span class="n${held(b)<held(a)?' better':''}">${held(b)}</span>${chips(b)}</div><div class="why">${esc(w)}</div></div>`).join('');
-
-const V=[
- ['Hold-Layer (bis v7)','2–3','Linker kleiner Finger hält Caps dauernd','keins – endet beim Loslassen','Basis, behalten',0],
- ['Hold + Visual-Taste (v8)','2','wie heute','keins – endet mit Caps','Umgesetzt',1],
- ['Hold + Lock mit Auto-Aus (v8)','1','keine bei längerer Navigation','gering – 5 s Auto-Aus, Esc, Caps-Tippen','Umgesetzt',1],
- ['Toggle-Modus (Lösung A)','1','keine','hoch – läuft mit Vim/Terminal auseinander','Bereits verworfen, bleibt verworfen',0],
- ['One-Shot-Layer','1','keine','mittel – Caps-Tippen ist schon Backspace','Schlecht für wiederholte Pfeile',0],
- ['Daumen-Layer (Leertaste halten)','2','Daumen statt kleiner Finger','gering – Fehlauslöser beim schnellen Tippen','Linker Daumen schmerzt; nur rechts und nur mit Kanata',0],
- ['Grundreihen-Layer (F halten)','2','Zeigefinger','Fehlauslöser; in AHK unzuverlässig','Reserve, falls der linke kleine Finger Probleme macht',0]
-];
-document.getElementById('vtab').innerHTML=V.map(r=>`<tr${r[5]?' class="rec"':''}><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td><td>${r[5]?'<span class="tag">'+esc(r[4])+'</span>':esc(r[4])}</td></tr>`).join('');
+document.getElementById('groups').innerHTML=GROUPS.map(([c,h,rows])=>`<div class="grp" data-c="${c}"><h3>${esc(h)}</h3><dl>${rows.map(([k,d,one])=>`<dt>${(one?[k]:k.split(' ')).map(x=>`<kbd>${esc(x)}</kbd>`).join('')}</dt><dd>${esc(d)}</dd>`).join('')}</dl></div>`).join('');
 
 const TODO=[
  ['Rechtes Shift und Ctrl sperren','Mit der Visual-Taste ist rechtes Shift beim Markieren nicht mehr nötig. Entlastet den rechten kleinen Finger.'],
  ['Caps+A in Terminal und tmux','Ctrl+Backspace löscht dort kein Wort. Im Windows Terminal Ctrl+W senden (AHK), unter Linux eine tmux-Bindung.'],
  ['Maus-Layer','Taste halten: HJKL bewegt den Mauszeiger, Leertaste klickt. Für kurze Klicks.'],
- ['Alt+Tab ohne eingeklappten Daumen','Caps+F wäre dafür vorgesehen gewesen, ist jetzt Visual. Andere freie Taste: P oder ö.'],
+ ['Alt+Tab ohne eingeklappten Daumen','Den Umschalter auf eine freie Taste im Caps-Layer legen, z. B. P oder ö.'],
  ['Grundreihen-Layer','Falls der linke kleine Finger Probleme macht: F halten statt Caps. Dann unter Windows Kanata statt AHK.']
 ];
-const FILES=[
- ['caps-vim-v8.ahk','Windows mit AutoHotkey v2. v7 liegt in _archive.'],
- ['kanata/config.kbd','Linux und Windows. Unter Windows die winIOv2-Version von Kanata nehmen und AHK nicht gleichzeitig laufen lassen.'],
- ['mac-karabiner/caps_nav.json','macOS. Wird mit generate.py erzeugt; Änderungen dort machen und neu erzeugen.'],
- ['ergonomie-ideen.md','Umgesetztes und offene Ideen.']
-];
-document.getElementById('files').innerHTML=FILES.map(([h,p])=>`<li><div><h3><code>${esc(h)}</code></h3><p>${esc(p)}</p></div></li>`).join('');
 document.getElementById('todo').innerHTML=TODO.map(([h,p])=>`<li><div><h3>${esc(h)}</h3><p>${esc(p)}</p></div></li>`).join('');
 
-const ROWSP=[['W / B','Ctrl+→ / Ctrl+←','gleich','Opt+→ / Opt+←'],['U / I','Home / End','gleich','Cmd+← / Cmd+→'],['E / S','Shift+End / Shift+Home','gleich','Shift+Cmd+→ / ←'],['G / GG','Ctrl+End / Ctrl+Home','gleich','Cmd+↓ / Cmd+↑'],['A','Ctrl+Backspace','gleich','Opt+Backspace'],['V','Ctrl+Enter','gleich','Cmd+Enter'],['Y','Ctrl+Z','gleich','Cmd+Z'],['N M ,','Win+Pfeil','Super+Pfeil','Fn+Ctrl+Pfeil / F (macOS 15+)'],['C (Lock)','Tooltip, Auto-Aus 5 s nach letzter Nav-Taste','keine Anzeige, Auto-Aus nach 5 s ohne Taste','keine Anzeige, Auto-Aus nur nach Nav-Taste'],['F (Visual)','bleibt an, wenn Caps los und Lock aktiv','endet mit Caps','endet mit Caps']];
+const ROWSP=[['W / B','Ctrl+→ / Ctrl+←','gleich','Opt+→ / Opt+←'],['U / I','Home / End','gleich','Cmd+← / Cmd+→'],['E / S','Shift+End / Shift+Home','gleich','Shift+Cmd+→ / ←'],['G / GG','Ctrl+End / Ctrl+Home','gleich','Cmd+↓ / Cmd+↑'],['A','Ctrl+Backspace','gleich','Opt+Backspace'],['< / .','Ctrl+Delete','gleich','Opt+Entf (< auch auf §)'],['V','Ctrl+Enter','gleich','Cmd+Enter'],['Y','Ctrl+Z','gleich','Cmd+Z'],['N M ,','Win+Pfeil','Super+Pfeil','Fn+Ctrl+Pfeil / F (macOS 15+)'],['C (Lock)','Tooltip, Auto-Aus 5 s nach letzter Nav-Taste','keine Anzeige, Auto-Aus nach 5 s ohne Taste','keine Anzeige, Auto-Aus nur nach Nav-Taste'],['F (Visual)','bleibt an, wenn Caps los und Lock aktiv','endet mit Caps','endet mit Caps']];
 document.getElementById('ptab').innerHTML=ROWSP.map(r=>`<tr>${r.map((c,i)=>`<td>${i?esc(c):'<b>'+esc(c)+'</b>'}</td>`).join('')}</tr>`).join('');
-
-
 }
 </script>
 </body>
