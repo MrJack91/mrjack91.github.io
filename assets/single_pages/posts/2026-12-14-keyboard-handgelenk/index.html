@@ -214,6 +214,8 @@ const NAV={
  comma:{t:'Max',c:'win',d:'Win+↑: Fenster maximieren.',p:[1,'Super+↑ (unter Windows Win+↑)','Fn+Ctrl+F: Füllen (macOS 15+)']},
  n3:{t:'Rad ↑',c:'move',d:'Mausrad hoch, halten = weiterscrollen. Scrollt das Fenster unter dem Mauszeiger.'},
  n4:{t:'Rad ↓',c:'move',d:'Mausrad runter, halten = weiterscrollen. Scrollt das Fenster unter dem Mauszeiger.'},
+ ue:{t:'Rad ↑',c:'move',d:'Mausrad hoch wie Caps+3, mit der rechten Hand. Halten = weiterscrollen.'},
+ dia:{t:'Rad ↓',c:'move',d:'Mausrad runter wie Caps+4, mit der rechten Hand. Halten = weiterscrollen.'},
  n7:{t:'⇧Wort←',c:'sel',d:'Shift+Ctrl+←: Wort rückwärts markieren.',p:[1,1,'Shift+Opt+←']},
  n8:{t:'⇧Wort→',c:'sel',d:'Shift+Ctrl+→: Wort vorwärts markieren.',p:[1,1,'Shift+Opt+→']},
  space:{t:'⏎ Enter',c:'enter',d:'Enter (mit Shift: Shift+Enter).'},
@@ -265,7 +267,7 @@ if(!LAYERS[L].m[sel])sel='caps';
 draw();
 
 const GROUPS=[
- ['move','Bewegen',[['H J K L','Pfeile ← ↓ ↑ →'],['W B','Wort vor / zurück'],['U I','Zeilenanfang / Zeilenende'],['O Z','Page Up / Page Down'],['3 4','Mausrad hoch / runter'],['G','Dateiende'],['G G','Dateianfang']]],
+ ['move','Bewegen',[['H J K L','Pfeile ← ↓ ↑ →'],['W B','Wort vor / zurück'],['U I','Zeilenanfang / Zeilenende'],['O Z','Page Up / Page Down'],['3 4 / ü ¨','Mausrad hoch / runter'],['G','Dateiende'],['G G','Dateianfang']]],
  ['del','Löschen',[['Caps tippen','Backspace',1],['X','Zeichen vorwärts'],['A','Wort rückwärts'],['< .','Wort vorwärts'],['D D','Ganze Zeile'],['D W','Wort vorwärts'],['D E','Bis Zeilenende']]],
  ['sel','Markieren',[['F','Visual ein/aus: Bewegungen markieren, bis Caps losgelassen wird'],['S E','Bis Zeilenanfang / Zeilenende'],['7 8','Wort rückwärts / vorwärts']]],
  ['enter','Enter',[['R Leertaste','Enter'],['T AltGr','Shift+Enter'],['V','Ctrl+Enter (Mac: Cmd+Enter)']]],
@@ -277,7 +279,7 @@ document.getElementById('groups').innerHTML=GROUPS.map(([c,h,rows])=>`<div class
 const TODO=[
  ['Rechtes Shift und Ctrl sperren','Mit der Visual-Taste ist rechtes Shift beim Markieren nicht mehr nötig. Entlastet den rechten kleinen Finger.'],
  ['Caps+A in Terminal und tmux','Ctrl+Backspace löscht dort kein Wort. Im Windows Terminal Ctrl+W senden (AHK), unter Linux eine tmux-Bindung.'],
- ['Maus-Layer','Taste halten: HJKL bewegt den Mauszeiger, Leertaste klickt. Für kurze Klicks; Scrollen geht mit Caps+3/4.'],
+ ['Maus-Layer','Taste halten: HJKL bewegt den Mauszeiger, Leertaste klickt. Für kurze Klicks; Scrollen geht mit Caps+3/4 oder Caps+ü/¨.'],
  ['Alt+Tab ohne eingeklappten Daumen','Den Umschalter auf eine freie Taste im Caps-Layer legen, z. B. P oder ö.'],
  ['Grundreihen-Layer','Falls der linke kleine Finger Probleme macht: F halten statt Caps. Dann unter Windows Kanata statt AHK.']
 ];
