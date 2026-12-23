@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Sauerteigbrot"
-categories: Brot, Sauerteig, Rezept
+tags: brot, sauerteig, rezept, ai-generated
 published: true
 excerpt_separator: <!--end_excerpt-->
 ---
