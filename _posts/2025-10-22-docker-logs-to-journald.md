@@ -28,7 +28,7 @@ sudo vi /etc/docker/daemon.json
   {
     "log-driver": "journald",
     "log-opts": {
-      "tag": "{{.Name}}"
+      "tag": "{% raw %}{{.Name}}{% endraw %}"
     }
   }
 
