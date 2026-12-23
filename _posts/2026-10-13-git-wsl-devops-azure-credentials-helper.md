@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Azure DevOps Git Credentials Manager für WSL"
-categories: wsl, git, git-credential-manager, azure, devops
+tags: wsl, git, git-credential-manager, azure, devops
 # meta: "Springfield"
 # modified_date: 2016-05-27
 published: true

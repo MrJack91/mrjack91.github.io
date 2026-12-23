@@ -1,7 +1,7 @@
 ---
 layout: post
 # title: "Some articles are just so short that we have to make the footer stick"
-categories: cisco, vpn, wsl
+tags: cisco, vpn, wsl
 # meta: "Springfield"
 # modified_date: 2016-05-27
 published: True
@@ -11,7 +11,7 @@ published: True
 Via VPN kann WSL nicht mehr auf die lokalen Ressourcen zugreifen.
 
 ## Problem
-Sobald man via VPN verbunden ist (z.B. Cisco AnyConnect) können im WSL keine IP's mehr angepinnt werden. Timeout.
+Sobald man via VPN verbunden ist (z.B. Cisco AnyConnect) können im WSL keine IP's mehr angepingt werden. Timeout.
 Ohne VPN (im lokalen Netz) funktioniert alles.
 
 ## Lösung
@@ -21,14 +21,14 @@ Stelle den Network Mode von WSL auf `mirrored`. Z.B. via WSL Settings.
 ## Alternative - z.B. um etwas zu lernen
 
 ### Ursache
-Für ein Ziel kann mehr als ein Route bekannt sein.
+Für ein Ziel kann mehr als eine Route bekannt sein.
 Ist dies der Fall, wählt Windows anhand der Kosten (`TotalMetric = InterfaceMetric + RouteMetric`), die Verbindung mit den geringsten Kosten.
 * `InterfaceMetric`: „Grund-Priorität“ einer Netzwerkkarte
 * `RouteMetric`: Route spezifische Priorität
 
 
 ```powershell
-# display all adapters / interaces
+# display all adapters / interfaces
 Get-NetAdapter
 
 # print all network interfaces with useful properties
@@ -43,7 +43,7 @@ Get-NetIPInterface | Sort InterfaceMetric | Format-Table -AutoSize `
 
 ```
 
-* Der VPN-Client fügt einen virtuelles Interface mit einer `InterfaceMetric=1` ein. So dass jegliche Verbindungen via VPN laufen.
+* Der VPN-Client fügt ein virtuelles Interface mit einer `InterfaceMetric=1` ein. So dass jegliche Verbindungen via VPN laufen.
 * WSL2 (mit Hyper-V) hat aber eigene Interfaces mit `InterfaceMetric=5000`.
 * Nach meinem Verständnis, geht das VPN nur direkt vom Windows Host und nicht direkt vom WSL.
 * Darum muss WSL weiterhin das WSL Interface verwenden.

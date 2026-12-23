@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "systemd: Telegram-Nachricht, wenn ein Service fehlschlägt"
-categories: linux, systemd, telegram, monitoring
+tags: linux, systemd, telegram, monitoring, ai-generated
 published: true
 excerpt_separator: <!--end_excerpt-->
 ---
@@ -111,3 +111,5 @@ systemctl --user enable --now journalctl-notifier@local.service
 ```
 
 Kurz gesagt: **systemd-telegram** meldet einzelne Services aufs Handy, auch auf Servern. Der **journalctl-notifier** zeigt alle Fehler direkt auf dem Desktop.
+
+> Dieser Beitrag wurde mit AI (Claude) erstellt und von mir geprüft.

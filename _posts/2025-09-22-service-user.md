@@ -1,7 +1,7 @@
 ---
 layout: post
 # title: "Some articles are just so short that we have to make the footer stick"
-categories: linux, user, permission, service account, systemd
+tags: linux, permissions, service account, systemd
 # meta: "Springfield"
 # modified_date: 2016-05-27
 published: true
@@ -10,7 +10,7 @@ published: true
 
 So kann man Systemd User Services mit minimalem User laufen lassen.
 
-# Intro
+## Intro
 
 Service Accounts können ganz divers aufgesetzt werden:
 - `adduser --system`: wirklich minimaler User
@@ -24,16 +24,13 @@ Darum erlaube ich eine Shell, will aber kein SSH-Access erlauben und muss daher 
 
 ```bash
 sudo adduser --disabled-password --comment "" [service-name]
-sudo addgroup [admin-service-group]
-sudo usermod -aG [admin-service-group] [service-name]
+
+# optional: only if the service needs docker (see note below)
 sudo usermod -aG docker [service-name]
 
-vi /etc/sudoers.d/[admin-service-group]
-  %[admin-service-group]   ALL=(ALL:ALL) NOPASSWD: ALL
+sudo chsh -s /usr/bin/fish [service-name]
 
-chsh -s /usr/bin/fish [service-name]
-
-loginctl enable-linger [service-name]
+sudo loginctl enable-linger [service-name]
 
 # use to get <service-name> shell
 sudo -i -u [service-name]
@@ -44,11 +41,15 @@ vi .config/fish/config.fish
 vi .bashrc
   export XDG_RUNTIME_DIR=/run/user/$UID
 
-# if the service needs python / pixi -> install it per service, it's much easier then a shared setup
+# if the service needs python / pixi -> install it per service, it's much easier than a shared setup
 curl -fsSL https://pixi.sh/install.sh | bash
 
 systemctl --user daemon-reload
 systemctl --user list-unit-files | grep [service-name]
 systemctl --user enable --now [service-name]
 ```
+
+## Rechte
+- Der Service User bekommt bewusst **kein** `sudo`. Was Root braucht, macht der Admin mit seinem eigenen User.
+- Vorsicht mit der Gruppe `docker`: Wer den Docker Daemon steuern darf, hat praktisch Root-Rechte auf dem Host. Nur hinzufügen, wenn der Service das wirklich braucht. Eine Alternative ist [Rootless Docker](https://docs.docker.com/engine/security/rootless/).
 

@@ -1,7 +1,7 @@
 ---
 layout: post
 # title: "Some articles are just so short that we have to make the footer stick"
-# categories: sap hana, cert, security
+tags: windows, powershell, pixi, pycharm
 # meta: "Springfield"
 # modified_date: 2016-05-27
 published: true
@@ -12,16 +12,16 @@ published: true
 >
 > -- <cite>Powershell, before every command I want to run</cite>
 
-# Background
-Als [pixi](https://pixi.sh/) und PyCharm Nutzer, wollte ich die Erweiterung `pixi-pycharm` verwenden, um `pixi` [ins Pycharm zu integrieren][https://pixi.sh/dev/integration/editor/jetbrains/].
+## Background
+Als [pixi](https://pixi.sh/) und PyCharm Nutzer, wollte ich die Erweiterung `pixi-pycharm` verwenden, um `pixi` [ins PyCharm zu integrieren](https://pixi.sh/dev/integration/editor/jetbrains/).
 
-Jedoch erhielt ich nach der Auswahl der `conda.bat` beim Reload der Environemts immer die Meldung:
+Jedoch erhielt ich nach der Auswahl der `conda.bat` beim Reload der Environments immer die Meldung:
 > "The system cannot find the path specified."
 
 Ich verdächtigte: pycharm, pixi, pixi-pycharm.
 
-# Lösung
-Bei der Analyse von `conda.bat` (was nicht grosses macht), bermekte ich das vor jedem command in der PowerShell diese Meldung erscheint.
+## Lösung
+Bei der Analyse von `conda.bat` (was nichts Grosses macht), bemerkte ich, dass vor jedem command in der PowerShell diese Meldung erscheint.
 
 Mit Hilfe dieses Scripts (merci, AI) findet man invalide Path Variablen, die von früher sind und immer zu diesem Fehler führen.
 Entweder im Path oder in der Registry.

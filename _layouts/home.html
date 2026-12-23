@@ -1,0 +1,41 @@
+---
+layout: base
+---
+<h1 class="sr-only">{{ site.title | escape }}</h1>
+
+<form class="search grid" id="search" role="search" action="{{ '/' | relative_url }}" data-index="{{ '/search.json' | relative_url }}" hidden>
+  <label class="gutter" for="q">Suche <kbd>/</kbd></label>
+  <div>
+    <input id="q" name="q" type="search" placeholder="Text oder #tag, z. B. mount #docker" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <p class="search-status" id="search-status" role="status"></p>
+  </div>
+</form>
+
+<div class="grid" id="results" hidden>
+  <ol class="posts"></ol>
+</div>
+
+<div id="archive">
+  <nav class="grid tag-cloud" id="tag-cloud" aria-label="Häufige Tags" hidden>
+    <h2 class="gutter">Tags</h2>
+    <ul></ul>
+  </nav>
+{%- assign years = site.posts | group_by_exp: "post", "post.date | date: '%Y'" -%}
+{%- for year in years %}
+  <section class="grid year">
+    <h2 class="gutter">{{ year.name }}</h2>
+    <ol class="posts">
+      {%- for post in year.items %}
+      <li>
+        <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%d.%m.' }}</time>
+        <div>
+          <a class="post-title" href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+          {%- include tags.html post=post %}
+        </div>
+      </li>
+      {%- endfor %}
+    </ol>
+  </section>
+{%- endfor %}
+</div>
+{{ content }}

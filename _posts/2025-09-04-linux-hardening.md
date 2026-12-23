@@ -1,7 +1,7 @@
 ---
 layout: post
 # title: "Some articles are just so short that we have to make the footer stick"
-categories: linux, hardening, server
+tags: linux, hardening, server
 # meta: "Springfield"
 # modified_date: 2016-05-27
 published: true
@@ -19,10 +19,10 @@ Nicest is not nice: (↪) will be with blue border
 
 Paar Schritte um einen Linux Server grob zu checken:
 ```bash
-# liste alle Port die zurzeit offen sind (optional: interne können ausgeschlossen werden)
+# liste alle Ports die zurzeit offen sind (optional: interne können ausgeschlossen werden)
 ss -tulpen | grep -v 127.0.0.1
 
-# liste alle sockets, die unteranderem auch einen Port öffnen können
+# liste alle sockets, die unter anderem auch einen Port öffnen können
 systemctl list-sockets
 
 # ↬ unten paar typische Service, die noch aktiviert sein könnten.
@@ -48,7 +48,7 @@ PermitTunnel no
 ```
 
 ## Image
-Falls das zur Verfügung gestellt Image bereits upgrades durchgemacht hat:
+Falls das zur Verfügung gestellte Image bereits upgrades durchgemacht hat:
 ```bash
 # list configs die noch übrig sind
 apt list | grep "\[residual-config\]"
@@ -61,7 +61,7 @@ apt list | grep "\[residual-config\]"
 ## Auswertung der offenen Ports / Sockets
 
 ### chrony (0.0.0.0:123/udp)
-Wenn der Server nur Zeitbeziehen will, aber nicht anderen Zeitsynchronisierung anbieten soll:
+Wenn der Server nur die Zeit beziehen, aber anderen keine Zeitsynchronisierung anbieten soll:
 ```bash
 vi /etc/chrony/chrony.d/my.conf
 # add

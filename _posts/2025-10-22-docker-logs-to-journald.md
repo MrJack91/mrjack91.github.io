@@ -1,7 +1,7 @@
 ---
 layout: post
 # title: "Some articles are just so short that we have to make the footer stick"
-# categories: sap hana, cert, security
+tags: docker, linux, journalctl, logging, systemd
 # meta: "Springfield"
 # modified_date: 2016-05-27
 published: true
@@ -28,15 +28,18 @@ sudo vi /etc/docker/daemon.json
   {
     "log-driver": "journald",
     "log-opts": {
-      "tag": "{{.Name}}"
+      "tag": "{% raw %}{{.Name}}{% endraw %}"
     }
   }
 
 # this will restart all containers
 sudo systemctl restart docker
+
+# existing containers keep their old log driver -> recreate them
+docker compose up -d --force-recreate
 ```
 
-# journalctl - list logs
+## journalctl - list logs
 To filter logs only from one container use:
 ```bash
 # to see logs

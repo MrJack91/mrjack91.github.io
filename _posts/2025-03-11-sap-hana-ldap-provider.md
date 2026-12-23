@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "SAP HANA LDAP Provider - AD Integration"
-# categories: sap hana, cert, security
+tags: sap hana, ldap, active directory, security, sql
 # meta: "Springfield"
 # modified_date: 2016-05-27
 published: true
@@ -26,11 +26,11 @@ Den Active Directory Account für die Verbindung zur DB (SAP HANA) verwenden - w
 
 ### Nachteile
 - DB Login wird meist plaintext oder sehr einfach verschlüsselt gespeichert (Scripts, DB Tools), wenn das dem AD Account entspricht, kann dieses so rausgefunden werden.
-- Bei dem regelmässigen Passwort-Wechsel, kann es dazu kommen, dass der User sicher selbst aussperrt (Lockout).
+- Bei dem regelmässigen Passwort-Wechsel, kann es dazu kommen, dass der User sich selbst aussperrt (Lockout).
 - Bei einem Lockout wird das gesamte Windows gesperrt.
 
 ### Outcome
-Wir verwenden das AD-Login auf Grund dieser Nachteilen nicht.
+Wir verwenden das AD-Login aufgrund dieser Nachteile nicht.
 
 
 ## How to
@@ -45,7 +45,7 @@ So würde es funktionieren:
         - eigene Gruppe pro Umgebung
     - AD Gruppen verwalten lassen
         - wenn nötig eigene AD Gruppe erstellen, welche die User den Business Gruppen zuweisen darf.
-- LDAP Root Zertifkate laden
+- LDAP Root Zertifikate laden
     - [LDAP Based Authentication for SAP HANA 2.0](https://community.sap.com/t5/technology-blogs-by-members/ldap-based-authentication-for-sap-hana-2-0/ba-p/13404979)
 - SQL
     - LDAP Provider erstellen
@@ -72,7 +72,7 @@ So würde es funktionieren:
 ```sql
 -- create the ldap provider
 -- doc: https://help.sap.com/docs/SAP_HANA_PLATFORM/4fe29514fd584807ac9f2a04f6754767/ae9ba28ddefc4b29809d5b926d6ee02d.html
-ALTER LDAP PROVIDER my_ldap
+CREATE LDAP PROVIDER my_ldap
     CREDENTIAL TYPE 'PASSWORD' USING 'user=CN=<AD_HANA_SERVICE_USER>,OU=Service,OU=Users,OU=myOu,DC=ms,DC=company,DC=com;password=xx'
 
     -- which users are allowed for user creation -> * will be replaced with username
@@ -107,25 +107,25 @@ VALIDATE LDAP PROVIDER my_ldap CHECK USER <AD_USER> PASSWORD <AD_USER_PASSWORD>;
 
 -- create roles (groups in hana) accordingly
 -- create the 1:1 role according to the AD-group
-CREATE ROLE cdwh.AD_P_DB_Consumer
+CREATE ROLE dwh.AD_P_DB_Consumer
     LDAP GROUP 'CN=AD_P_DB_Consumer,OU=Permission,OU=Groups,OU=groupsOU,DC=ms,DC=company,DC=com';
 
 -- create an abstract role, to also support non-AD users
-create role cdwh.CONSUMER;
+create role dwh.CONSUMER;
 -- give the AD-role the consumer grants
-grant cdwh.CONSUMER to cdwh.AD_P_DB_Consumer;
+grant dwh.CONSUMER to dwh.AD_P_DB_Consumer;
 
 
 -- grant now all permission on
-grant select, select metadata on schema xy to cdwh.CONSUMER;
+grant select, select metadata on schema xy to dwh.CONSUMER;
 
 
--- create new users with ldap provideer
+-- create new users with ldap provider
 CREATE USER <USERNAME> AUTHORIZATION LDAP;
 
 
 -- or migrate existing local user to ldap provider
-ALTER USER <USERNAME> DISABLE PASSWORD
+ALTER USER <USERNAME> DISABLE PASSWORD;
 ALTER USER <USERNAME> ENABLE LDAP;
 ALTER USER <USERNAME> AUTHORIZATION LDAP;
 

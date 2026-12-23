@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Windows App - RDP switch"
-categories: Windows App, Azure, Remote Desktop
+tags: windows app, azure, remote desktop
 # meta: "Springfield"
 # modified_date: 2016-05-27
 published: true

@@ -1,7 +1,7 @@
 ---
 layout: post
 # title: "Some articles are just so short that we have to make the footer stick"
-# categories: sap hana, cert, security
+tags: linux, rsync, backup, config
 # meta: "Springfield"
 # modified_date: 2016-05-27
 published: true
@@ -10,7 +10,7 @@ published: true
 
 Mit `rsync` versch. Config Files für Dokumentations- oder Backupzwecke zusammen suchen.
 
-* `rsync` unterstütz filters, mit denen Files/Dirs in-/exkludiert werden können.
+* `rsync` unterstützt Filter, mit denen Files/Dirs in-/exkludiert werden können.
 * Wichtig ist:
   * offizielle Syntax ist `+` für inkl., `-` für exkl.
     * wobei bei Verwendung von `--include-from=` `+` optional/default ist.
@@ -24,7 +24,7 @@ Mit `rsync` versch. Config Files für Dokumentations- oder Backupzwecke zusammen
 
 /etc/apt/
 /etc/apt/apt.conf.d/
-/etc/apt/apt.conf.d/51unattended-upgrades-usb
+/etc/apt/apt.conf.d/51unattended-upgrades-my
 
 /etc/restic/
 /etc/restic/**

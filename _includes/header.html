@@ -1,0 +1,9 @@
+<header class="site-header grid">
+  <a class="brand gutter" href="{{ '/' | relative_url }}">{{ site.title | escape }}</a>
+  <nav aria-label="Hauptnavigation">
+    <a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a>
+    {%- if page.layout != 'home' %}
+    <a href="{{ '/' | relative_url }}#suche" id="search-link">Suche <kbd>/</kbd></a>
+    {%- endif %}
+  </nav>
+</header>

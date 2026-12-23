@@ -1,7 +1,7 @@
 ---
 layout: post
 # title: "Some articles are just so short that we have to make the footer stick"
-categories: ai, cli, workflow, git, worktree, linux
+tags: ai, cli, workflow, git, worktree, linux
 # meta: "Springfield"
 # modified_date: 2016-05-27
 published: true

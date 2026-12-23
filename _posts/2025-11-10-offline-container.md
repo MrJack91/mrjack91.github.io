@@ -1,14 +1,14 @@
 ---
 layout: post
 # title: "Some articles are just so short that we have to make the footer stick"
-# categories: sap hana, cert, security
+tags: docker, network, security, mailpit
 # meta: "Springfield"
 # modified_date: 2016-05-27
 published: true
 # excerpt_separator: <!--end_excerpt-->
 ---
 
-Was wenn man ein Container braucht, dem man nicht traut und der eigentlich keinen Internet-Zugang möchte, aber er trotzdem vom Host aus kontaktierbar sein muss?
+Was wenn man einen Container braucht, dem man nicht traut und der eigentlich keinen Internet-Zugang möchte, aber er trotzdem vom Host aus kontaktierbar sein muss?
 
 ## Intro
 Vor kurzem bin ich auf `Mailpit` gestossen:
@@ -17,7 +17,7 @@ Vor kurzem bin ich auf `Mailpit` gestossen:
 Da ich das Tool nicht kenne, dachte ich mir:
 * cool, es gibt auch ein Image
 * einziges Problem: das Image könnte via Internet eine Reverse Shell öffnen
-* allerdings muss ich von aussen den Container erreichen können -> darum geht ein `networks: drivers: none` nicht
+* allerdings muss ich von aussen den Container erreichen können -> darum geht ein `network_mode: none` nicht
 
 So informierte ich mich wie ich am einfachsten und saubersten einem Container das Internet verweigern kann und bin auf folgendes Setup gestossen:
 * mailpit mit internal network
@@ -52,8 +52,8 @@ services:
       # Standard ist 1000 Mails, hier z.B. 5000
       - MP_MAX_MESSAGES=5000
       # necessary to support tls with self sign certs
-      MP_SMTP_TLS_CERT: sans:localhost
-      MP_SMTP_TLS_KEY: sans:localhost
+      - MP_SMTP_TLS_CERT=sans:localhost
+      - MP_SMTP_TLS_KEY=sans:localhost
 
     restart: unless-stopped
 
@@ -93,7 +93,7 @@ FROM debian:bookworm-slim
 
 RUN apt-get update && \
     apt-get install -y --no-install-recommends rinetd && \
-    # Cleanup, um die Image-Größe zu minimieren
+    # Cleanup, um die Image-Grösse zu minimieren
     apt-get clean && \
     rm -rf /var/lib/apt/lists/*
 
@@ -177,7 +177,7 @@ wget: can't connect to remote host (1.1.1.1): Network unreachable
 exit
 
 # verify mailpit from host
-echo "Yay - Mail body for offline mailpit"
+echo "Yay - Mail body for offline mailpit" > email.txt
 curl --url 'smtp://localhost:1025' \
   --mail-from 'sender@envelope.com' \
   --mail-rcpt 'recipient@envelope.com' \

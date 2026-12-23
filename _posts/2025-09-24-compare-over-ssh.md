@@ -1,7 +1,7 @@
 ---
 layout: post
 # title: "Some articles are just so short that we have to make the footer stick"
-categories: linux, ssh, sshfs, wsl, diff, winmerge
+tags: linux, ssh, sshfs, wsl, diff, winmerge
 # meta: "Springfield"
 # modified_date: 2016-05-27
 published: true

@@ -1,7 +1,7 @@
 ---
 layout: post
 # title: "Some articles are just so short that we have to make the footer stick"
-# categories: sap hana, cert, security
+tags: wsl, windows, powershell
 # meta: "Springfield"
 # modified_date: 2016-05-27
 published: true
@@ -12,7 +12,7 @@ WSL uses ext4 virtual disk which auto grows.
 
 To reduce:
 ```bash
-wsl.exe shutdown
+wsl.exe --shutdown
 ```
 
 

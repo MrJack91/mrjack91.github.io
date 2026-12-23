@@ -1,7 +1,7 @@
 ---
 layout: post
 # title: "Some articles are just so short that we have to make the footer stick"
-categories: linux, journalctl
+tags: linux, journalctl, systemd
 # meta: "Springfield"
 # modified_date: 2016-05-27
 published: true
@@ -20,7 +20,7 @@ lnav
 # :set-min-log-level error, :filter-out xx
 journalctl --since '-12 hours' | lnav
 
-# list all old config -> maybve we can remove it
+# list all old config -> maybe we can remove it
 apt list | grep "\[residual-config\]"
 
 ```
