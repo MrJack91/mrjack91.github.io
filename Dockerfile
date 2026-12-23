@@ -1,33 +1,14 @@
-FROM ruby:3.4.2-slim-bookworm
+FROM ruby:4.0-slim-trixie
 
-# Install dependencies for Jekyll
-RUN apt-get update && apt-get install -y \
-  build-essential \
-  libssl-dev \
-  libreadline-dev \
-  zlib1g-dev \
-  git \
+# Compiler für Gems mit nativem Code
+RUN apt-get update && apt-get install -y --no-install-recommends build-essential \
   && rm -rf /var/lib/apt/lists/*
 
-# Install Jekyll and Bundler
-RUN gem install jekyll bundler
-
-# Set the working directory
+# Gems liegen im Image, die Website wird nach /site eingebunden (siehe README)
 WORKDIR /srv/jekyll
+COPY Gemfile Gemfile.lock ./
+RUN bundle install --jobs 4
 
-# Copy the current directory contents into the container
-# COPY . /srv/jekyll
-COPY Gemfile Gemfile
-RUN bundle install
+EXPOSE 4000 35729
 
-# Install required Ruby gems via Bundler
-# RUN bundle install
-
-# Expose port 4000 for serving the site
-EXPOSE 4000
-
-# Command to serve the Jekyll site
-# CMD ["./entrypoint.sh"]
-# CMD ["bundle", "exec", "jekyll", "serve", "--livereload", "--watch", "--host", "0.0.0.0"]
-# CMD ["bundle", "exec", "jekyll", "serve", "--livereload", "--host", "0.0.0.0", "--drafts"]
-CMD ["bundle", "exec", "jekyll", "serve", "--livereload", "--watch", "--host", "0.0.0.0", "--drafts"]
+CMD ["bundle", "exec", "jekyll", "serve", "-s", "/site", "-d", "/tmp/_site", "--disable-disk-cache", "--livereload", "--drafts", "--host", "0.0.0.0"]

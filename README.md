@@ -1,15 +1,9 @@
-using https://github.com/jekyll/minima
+Persönlicher Blog mit Jekyll, veröffentlicht über GitHub Pages.
 
-
-
-
-Windows:
+Lokale Vorschau mit Docker (WSL), danach http://localhost:4000 öffnen:
 ```bash
-podman build -t mrjack91 .
-podman run --rm -it --name jekyll -v ".:/srv/jekyll" -p 4000:4000 -p 35729:35729 localhost/mrjack91
+# einmalig, und nach Änderungen an Gemfile, Gemfile.lock oder Dockerfile
+docker build -t mrjack91 .
 
-
-# or direct in container:
-bundle install
-bundle exec jekyll serve --livereload --watch --draft --host 0.0.0.0
+docker run --rm -it --init --name jekyll -v "$PWD:/site:ro" -p 127.0.0.1:4000:4000 -p 127.0.0.1:35729:35729 mrjack91
 ```

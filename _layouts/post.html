@@ -1,0 +1,13 @@
+---
+layout: base
+---
+<article class="grid">
+  <header class="post-meta gutter">
+    <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%d.%m.%Y' }}</time>
+    {%- include tags.html post=page %}
+  </header>
+  <div class="prose">
+    <h1>{{ page.title | escape }}</h1>
+    {{ content }}
+  </div>
+</article>

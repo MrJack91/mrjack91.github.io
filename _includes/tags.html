@@ -1,0 +1,15 @@
+{%- comment -%}
+  `categories: linux, service account` wird von Jekyll an Leerzeichen getrennt.
+  Darum zuerst zusammenfügen und dann am Komma trennen.
+{%- endcomment -%}
+{%- assign tags = include.post.categories | join: " " | split: "," -%}
+{%- if tags.size > 0 -%}
+<ul class="tags" aria-label="Themen">
+  {%- for raw in tags -%}
+  {%- assign tag = raw | strip -%}
+  {%- if tag != "" %}
+  <li><a href="{{ '/' | relative_url }}?q={{ tag | url_encode }}">{{ tag | escape }}</a></li>
+  {%- endif -%}
+  {%- endfor %}
+</ul>
+{%- endif -%}
