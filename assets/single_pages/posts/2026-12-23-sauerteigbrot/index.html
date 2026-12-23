@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="de-CH"><head><meta charset="utf-8">
+<title>Sauerteigbrot</title>
+<meta name="claude:search" content="Rezept für Sauerteigbrot aus dem Gusseisentopf mit Zeitplan über zwei Tage. Menge (1 oder 2 Brote) und eine von drei Mehlmischungen wählen, die Zutaten passen sich an. Schlichte weisse Seite mit feinen Linien. Auch: Brotrezept, Backplan, Sourdough.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=Marcellus&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#161412);--ink:light-dark(#1b1917,#f0ece6);--soft:light-dark(#67605a,#aca39a);--line:light-dark(#dedad5,#38332e);--acc:light-dark(#7b4a1d,#d9a876)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Hanken Grotesk",system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
+main{max-width:1040px;margin:auto;padding:28px max(20px,4vw) 48px}
+h1,h2{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.1;margin:0}
+h1{font-size:clamp(34px,6vw,48px)}h2{font-size:24px}
+h3{font-size:16px;font-weight:600;margin:0}p{margin:0}b{font-weight:600}
+small,.n{font-size:14px;color:var(--soft)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><main>
+
+<style>
+.pick{display:flex;flex-wrap:wrap;gap:0 32px;margin:16px 0 26px;border-block:1px solid var(--line)}
+.pick div{display:flex;gap:20px}
+.pick button{font:inherit;color:var(--soft);background:none;border:0;border-bottom:2px solid transparent;padding:0;min-height:46px;cursor:pointer}
+.pick button[aria-pressed=true]{color:var(--ink);font-weight:600;border-color:var(--acc)}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.cols{display:grid;gap:36px}
+@media(min-width:820px){.cols{grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:60px}}
+dl{margin:6px 0 20px}
+dl div{display:flex;justify-content:space-between;gap:16px;padding:7px 0;border-bottom:1px solid var(--line)}
+dd{margin:0;font-weight:600;white-space:nowrap}
+.ing h2{margin-bottom:14px}
+</style>
+<h1>Sauerteigbrot</h1>
+<p class="n" style="margin-top:6px">Start 09:00, Brot anschneiden am nächsten Tag ab ca. 11:30</p>
+<div class="pick">
+<div role="group" aria-label="Menge" id="qty"><button aria-pressed="true">1 Brot</button><button aria-pressed="false">2 Brote</button></div>
+<div role="group" aria-label="Mehlmischung" id="mix"><button aria-pressed="true">Klassiker</button><button aria-pressed="false">Mild-nussig</button><button aria-pressed="false">Kräftig</button></div>
+</div>
+
+<div class="cols">
+<section class="ing">
+<h2>Zutaten</h2>
+<h3>Starter füttern</h3>
+<dl>
+<div><dt>Anstellgut</dt><dd>30 g</dd></div>
+<div><dt>Mehl</dt><dd data-v="50 g|100 g">50 g</dd></div>
+<div><dt>Wasser, warm</dt><dd data-v="50 g|100 g">50 g</dd></div>
+</dl>
+<h3>Hauptteig</h3>
+<dl>
+<div><dt>Starter, aktiv</dt><dd data-v="100 g|200 g">100 g</dd></div>
+<div><dt id="f0">Weizen-Ruchmehl</dt><dd id="g0">240 g</dd></div>
+<div><dt id="f1">Weizen-Vollkornmehl</dt><dd id="g1">100 g</dd></div>
+<div><dt id="f2">Roggen-Vollkornmehl</dt><dd id="g2">60 g</dd></div>
+<div><dt>Wasser, warm</dt><dd id="w">280–295 ml</dd></div>
+<div><dt>Salz</dt><dd data-v="12 g|24 g">12 g</dd></div>
+</dl>
+<h3>Saaten, optional</h3>
+<dl>
+<div><dt>Leinsamen, Sonnenblumenkerne oder Sesam</dt><dd data-v="20–40 g|40–80 g">20–40 g</dd></div>
+</dl>
+<p class="n">Separat mit gleich viel heissem Wasser übergiessen (40 g + 40 ml), 1–2 h quellen lassen, dann unterheben. Dieses Wasser zählt nicht zur Teigmenge.</p>
+</section>
+
+<section>
+<style>
+ol{list-style:none;margin:8px 0 28px;padding:0}
+li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;padding:11px 0;border-bottom:1px solid var(--line)}
+time{color:var(--acc);font-weight:600}
+li p{margin-top:2px}
+.fold{display:flex;flex-wrap:wrap;gap:2px 18px}
+</style>
+<h2>Tag 1: Teig</h2>
+<ol>
+<li><time>09:00</time><div><h3>Starter füttern</h3><p>Anstellgut, Mehl und warmes Wasser im Glas verrühren, Deckel locker auflegen. <b data-v="6 h|7–7.5 h (bei 26 °C im Ofen mit Licht: 6 h)">6 h</b> warm ruhen, bis das Volumen verdoppelt und voller Blasen ist.</p><p class="n" id="late" hidden>Ohne Ofenwärme verschieben sich alle weiteren Zeiten um 1–1.5 h.</p></div></li>
+<li><time>15:00</time><div><h3>Mischen</h3><p><b>30 g</b> Starter im Glas lassen, fest verschliessen, in den Kühlschrank. Salz im warmen Wasser auflösen, <b data-v="100 g|200 g">100 g</b> Starter einrühren, Mehl klumpenfrei untermischen. <b>30 Min.</b> abgedeckt ruhen.</p></div></li>
+<li><time>15:35</time><div><h3>4× dehnen und falten</h3><p>Mit feuchten Händen alle 4 Seiten dehnen und zur Mitte klappen.</p><p class="fold"><b>15:35</b><b>16:05</b><b>16:35</b><b>17:05</b></p></div></li>
+<li><time>17:05</time><div><h3>Stockgare</h3><p>Abgedeckt ca. <b>2 h</b> bei ca. <b>26 °C</b> (Ofen nur mit Licht), bis der Teig <b>30–50 %</b> grösser ist.</p></div></li>
+<li><time>19:00</time><div><h3>Formen</h3><p><span data-v="|Teig halbieren. ">​</span>Auf bemehlter Fläche straff rundwirken, mit der Naht nach oben ins bemehlte Gärkörbchen legen.</p></div></li>
+<li><time>19:15</time><div><h3>Kühlschrank</h3><p>Gut abdecken (Plastiksack), <b>8–16 h</b> kaltstellen.</p></div></li>
+</ol>
+<h2>Tag 2: Backen</h2>
+<ol style="margin-bottom:0">
+<li><time>08:00</time><div><h3>Vorheizen</h3><p>Gusseisentopf mit Deckel mind. <b>45 Min.</b> auf <b>240 °C</b> Ober-/Unterhitze.</p></div></li>
+<li><time>08:45</time><div><h3>Mit Deckel backen</h3><p>Kalten Teigling auf Backpapier stürzen, schräg einschneiden, in den heissen Topf heben. <b>20 Min.</b> bei <b>240 °C</b>.</p></div></li>
+<li><time>09:05</time><div><h3>Ohne Deckel backen</h3><p>Auf <b>210 °C</b> reduzieren, <b>20–25 Min.</b> knusprig backen.</p></div></li>
+<li><time>09:30</time><div><h3>Auskühlen</h3><p>Mind. <b>2 h</b> auf dem Gitter, erst dann anschneiden.</p></div></li>
+</ol>
+</section>
+</div>
+
+<style>
+.mix{margin-top:48px}
+.three{display:grid;gap:22px 40px;margin:14px 0 18px}
+@media(min-width:680px){.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.three article{border-top:1px solid var(--ink);padding-top:10px}
+.three dl{margin:6px 0 0}.three dl div{padding:4px 0;border:0}
+.three dl .r{border-top:1px solid var(--line);margin-top:4px;padding-top:8px}
+</style>
+<section class="mix">
+<h2>Die drei Mehlmischungen</h2>
+<div class="three">
+<article><h3>Klassiker</h3><p class="n">Ausgewogen, würzig und luftig</p><dl>
+<div><dt>Weizen-Ruchmehl</dt><dd>60 %</dd></div><div><dt>Weizen-Vollkorn</dt><dd>25 %</dd></div><div><dt>Roggen-Vollkorn <small>oder dunkles Roggenmehl</small></dt><dd>15 %</dd></div>
+<div class="r"><dt>Direktes Wasser</dt><dd>70–74 %</dd></div><div><dt>Hydration mit Starter</dt><dd>73–76 %</dd></div></dl></article>
+<article><h3>Mild-nussig</h3><p class="n">Etwas heller, sehr aromatisch</p><dl>
+<div><dt>Halbweissmehl <small>oder Ruchmehl</small></dt><dd>60 %</dd></div><div><dt>Urdinkel-Vollkorn</dt><dd>30 %</dd></div><div><dt>Roggenmehl</dt><dd>10 %</dd></div>
+<div class="r"><dt>Direktes Wasser</dt><dd>66–69 %</dd></div><div><dt>Hydration mit Starter</dt><dd>70–72 %</dd></div></dl></article>
+<article><h3>Kräftig</h3><p class="n">Dunkel, ballaststoffreich, gut gelockert</p><dl>
+<div><dt>Weizen-Ruchmehl</dt><dd>45 %</dd></div><div><dt>Weizen-Vollkorn</dt><dd>35 %</dd></div><div><dt>Roggen-Vollkorn</dt><dd>20 %</dd></div>
+<div class="r"><dt>Direktes Wasser</dt><dd>74–79 %</dd></div><div><dt>Hydration mit Starter</dt><dd>76–80 %</dd></div></dl></article>
+</div>
+<p class="n">Bei frisch gemahlenem Mehl den unteren Wasserwert wählen. Grundrezept ohne Mischung: 260 g Wasser auf 400 g Mehl.</p>
+</section>
+</main>
+<script>
+{
+const M=[
+ [['Weizen-Ruchmehl',240],['Weizen-Vollkornmehl',100],['Roggen-Vollkornmehl',60],[280,295]],
+ [['Halbweissmehl',240],['Urdinkel-Vollkornmehl',120],['Roggenmehl',40],[265,275]],
+ [['Weizen-Ruchmehl',180],['Weizen-Vollkornmehl',140],['Roggen-Vollkornmehl',80],[295,315]]];
+const $=i=>document.getElementById(i);
+let s={q:0,m:0};
+try{const o=JSON.parse(localStorage.getItem('brot'));if(o&&[0,1].includes(o.q)&&M[o.m])s={q:o.q,m:o.m}}catch(e){}
+const draw=()=>{
+ const k=s.q+1,m=M[s.m];
+ document.querySelectorAll('[data-v]').forEach(e=>e.textContent=e.dataset.v.split('|')[s.q]);
+ for(let i=0;i<3;i++){$('f'+i).textContent=m[i][0];$('g'+i).textContent=m[i][1]*k+' g'}
+ $('w').textContent=m[3][0]*k+'–'+m[3][1]*k+' ml';
+ $('late').hidden=!s.q;
+ [['qty','q'],['mix','m']].forEach(([id,p])=>[...$(id).children].forEach((b,i)=>b.setAttribute('aria-pressed',i===s[p])));
+};
+[['qty','q'],['mix','m']].forEach(([id,p])=>[...$(id).children].forEach((b,i)=>b.onclick=()=>{s[p]=i;draw();try{localStorage.setItem('brot',JSON.stringify(s))}catch(e){}}));
+draw();
+}
+</script>
+</body></html>
