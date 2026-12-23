@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "systemd: Telegram-Nachricht, wenn ein Service fehlschlägt"
-categories: linux, systemd, telegram, monitoring, ai-generated
+tags: linux, systemd, telegram, monitoring, ai-generated
 published: true
 excerpt_separator: <!--end_excerpt-->
 ---

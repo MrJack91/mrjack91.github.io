@@ -1,7 +1,7 @@
 ---
 layout: post
 # title: "Some articles are just so short that we have to make the footer stick"
-# categories: sap hana, cert, security
+tags: sap hana, certificates, security, linux, windows, java, python
 # author:
 # - Bart Simpson
 # - Nelson Mandela Muntz
@@ -12,15 +12,15 @@ published: true
 ---
 
 Abhängig von OS und Technologie können Zertifikate verschieden verwendet werden.
-Folgend wird auf die verschiedene Zertifikate Stores eingeangen: Windows, Unix und JKS (für Win und Unix).
+Folgend wird auf die verschiedenen Zertifikate Stores eingegangen: Windows, Unix und JKS (für Win und Unix).
 
 ## Ausgangslage
 - Für SAP HANA Connections sollen intern signierte Zertifikate verwendet werden.
-- Es gibt eine interne CA, die Certs austellt.
+- Es gibt eine interne CA, die Certs ausstellt.
 - Die Datenbank Verbindung kann grundsätzlich via JDBC oder hdbcli erfolgen.
   - **jdbc:** Jetbrains Database Extension (Datagrip oder integriert in PyCharm) sowie DBeaver verwenden jdbc. [SAP HANA - JDBC Connection Properties](https://help.sap.com/docs/SAP_HANA_CLIENT/f1b440ded6144a54ada97ff95dac7adf/109397c2206a4ab2a5386d494f4cf75e.html)
     - JDBC Parameters / Driver Properties:
-      - `encrypt=[false]`: wenn auf true, wird implizit `validateCertificate=true` gesetzt, was zu Cert-Fehler führen kann.
+      - `encrypt=[false]`: wenn auf true, wird implizit `validateCertificate=true` gesetzt, was zu Cert-Fehlern führen kann.
       - `validateCertificate=[false]`: ohne Encryption auch keine Host Verifizierung, sonst kann so die Host Zertifizierung deaktiviert werden
       - `hostNameInCertificate=`: hier kann wenn nötig der Host überschrieben werden.
   - **hdbcli:** Python verwendet entweder direkt das native `hdbcli` Package oder dann dasselbe via sqlalchemy (`sqlalchemy-hana`). [SAP HANA - Connect Method and Python Connection Properties (hdbcli)](https://help.sap.com/docs/SAP_HANA_CLIENT/f1b440ded6144a54ada97ff95dac7adf/ee592e89dcce4480a99571a4ae7a702f.html)
@@ -28,7 +28,7 @@ Folgend wird auf die verschiedene Zertifikate Stores eingeangen: Windows, Unix u
 
 ## Cert Stores
 Root-Zertifikate können entweder direkt als File (crt/pem) verwendet werden oder via einen Cert Store, der die Zertifikate geschützt zur Verfügung stellt:
-- **Windows** bietet dazu die Programme "Manage computer / user certifcates" (direkt via Start Menu) an. Resp. kann via MMC verwendet werden.
+- **Windows** bietet dazu die Programme "Manage computer / user certificates" (direkt via Start Menu) an. Resp. kann via MMC verwendet werden.
 - **Linux** hat das Package `ca-certificates` mit dem Befehl `update-ca-certificates`
   ```bash
   apt install -y ca-certificates
@@ -37,7 +37,7 @@ Root-Zertifikate können entweder direkt als File (crt/pem) verwendet werden ode
   ```
 - **Java** hat ein eigenes Dateiformat `jks` (java keystore), das mit dem Programm `keytool` verwaltet werden kann.
   - In Windows kann Java direkt den Windows Cert Store verwenden, dazu muss die VM Option: `-Djavax.net.ssl.trustStoreType=Windows-ROOT` angegeben werden. Ansonsten muss der Pfad zu einem `jks` angegeben sein.
-  - In Linux wird mit `ca-certificates-java` automatisch beim Ausführen von `update-ca-certificates` ein `jks` mit allen system-weiten Root-Zertifikate erstellt. Dieses liegt hier: `/etc/ssl/certs/java/cacerts`
+  - In Linux wird mit `ca-certificates-java` automatisch beim Ausführen von `update-ca-certificates` ein `jks` mit allen systemweiten Root-Zertifikaten erstellt. Dieses liegt hier: `/etc/ssl/certs/java/cacerts`
   - der JKS ist immer mit einem Passwort geschützt, standardmässig mit: `changeit`
 
 
@@ -48,12 +48,12 @@ Root-Zertifikate können entweder direkt als File (crt/pem) verwendet werden ode
   * `hdbcli`: verwendet standardmässig automatisch den Windows Store
   * `jdbc`: falls `-Djavax.net.ssl.trustStoreType=Windows-ROOT` ebenfalls den Windows Store
     * **DBeaver:** verwendet standardmässig den Windows Store
-    * **PyCharm:** verwendet grundsätzlich auch den Windows Store, allerdings läuft jede Database Connection in einer eigenen JAVA VM, dort wird der Windows Store nicht verwerwendet.
+    * **PyCharm:** verwendet grundsätzlich auch den Windows Store, allerdings läuft jede Database Connection in einer eigenen JAVA VM, dort wird der Windows Store nicht verwendet.
     ![Windows - Jetbrains Data Source Driver Dialog mit VM Option](/assets/images/posts/2025-03-07-about-certificates/jetbrains-vm-option-win.png)
 * Linux
   * `hdbcli`: dem `dbapi.connect()` muss das Argument `sslTrustStore = '/etc/ssl/certs/ca-certificates.crt'` mitgegeben werden.
-    * `sqlalchemy`: Connection String muss wie folgt erweiter werden`&sslTrustStore=/etc/ssl/certs/ca-certificates.crt`
-    * Platformunabhängiger Code kann beispielsweise so aussehen:
+    * `sqlalchemy`: Connection String muss wie folgt erweitert werden: `&sslTrustStore=/etc/ssl/certs/ca-certificates.crt`
+    * Plattformunabhängiger Code kann beispielsweise so aussehen:
       ```python
       from sys import platform
       if platform.startswith("linux"):
@@ -61,7 +61,6 @@ Root-Zertifikate können entweder direkt als File (crt/pem) verwendet werden ode
         sslTrustStore = '/etc/ssl/certs/ca-certificates.crt'
         # for sqlalchemy
         conn_str_hana = 'hana://DB_USER:DB_PASSWORD@DB_ADDRESS:/?encrypt=true&sslTrustStore=/etc/ssl/certs/ca-certificates.crt'
-      end
       ```
   * `jdbc`:
     * ~~**DBeaver:** verwende ich nicht auf Linux.~~
@@ -87,7 +86,7 @@ Soll das self-signed Cert in einen `jks` importiert werden:
 # contains also keytool
 sudo apt install default-jdk-headless
 
-keytool -importcert -alias 'db.sap.hana.com:12345' -file "db.sap.hana.com.pem" -keystore my_certs.jks
+keytool -importcert -alias 'db.sap.hana.com:12345' -file "db.sap.hana.com:12345.pem" -keystore my_certs.jks
 
 # display all keys inside a jks
 keytool -list -keystore my_certs.jks -v -storepass changeit

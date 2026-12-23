@@ -1,7 +1,7 @@
 ---
 layout: post
 # title: "Some articles are just so short that we have to make the footer stick"
-# categories: sap hana, cert, security
+tags: linux, windows, wsl, ssh, network, systemd
 # author:
 # - Bart Simpson
 # - Nelson Mandela Muntz
@@ -11,14 +11,14 @@ layout: post
 # excerpt_separator: <!--end_excerpt-->
 ---
 
-Access a Web Service on a Ubuntu Server from Windows with Port forwarding.
+Access a Web Service on an Ubuntu Server from Windows with Port forwarding.
 Using a standard port (needs root), but still use the users ssh configuration (needs the user, not root).
 
 ## Server Setup
-- Docker container is binded to `127.0.0.1:4200->4200/tcp`
+- Docker container is bound to `127.0.0.1:4200->4200/tcp`
 - nginx as a reverse proxy: redirect traffic from `:80` -> to `:4200`
 - `/etc/hosts` contains: `127.0.0.1   my-domain.local` to access webservice using this domain
-  - we need to access all request using this domain, because the web app, uses the same domain for the rest API
+  - we need to access all requests using this domain, because the web app, uses the same domain for the rest API
 
 ## Extension to access the same from another host
 - `C:\Windows\System32\drivers\etc\hosts`: add `127.0.0.1		my-domain.local`

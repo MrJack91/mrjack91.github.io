@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "cld: Claude Code im Projekt-Container mit tmux"
-categories: ai, claude, docker, tmux, cli, ai-generated
+tags: ai, claude, docker, tmux, cli, ai-generated, linux
 published: true
 excerpt_separator: <!--end_excerpt-->
 ---

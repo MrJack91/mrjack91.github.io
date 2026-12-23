@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Data Warehouse Automation: Der Entwickler schreibt eine View, der Rest wird generiert"
-categories: data warehouse, sap hana, python, prefect, sql, docker, monitoring, ai-generated
+tags: data warehouse, sap hana, python, prefect, sql, docker, monitoring, ai-generated
 published: true
 excerpt_separator: <!--end_excerpt-->
 ---

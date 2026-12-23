@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Tastatur: Handgelenk schonen mit einem CapsLock-Layer"
-categories: keyboard, ergonomie, autohotkey, kanata, karabiner, windows, linux, mac, vim, ai-generated
+tags: keyboard, ergonomie, autohotkey, kanata, karabiner, windows, linux, mac, vim, ai-generated
 published: true
 excerpt_separator: <!--end_excerpt-->
 ---

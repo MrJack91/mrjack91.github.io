@@ -1,14 +1,20 @@
 {%- comment -%}
-  `categories: linux, service account` wird von Jekyll an Leerzeichen getrennt.
+  Nur `tags` verwenden, nicht `categories`: die landen bei Jekyll in der URL.
+  `tags: linux, service account` wird von Jekyll an Leerzeichen getrennt.
   Darum zuerst zusammenfügen und dann am Komma trennen.
+  Sortiert wird alphabetisch, ai-generated steht immer am Schluss.
 {%- endcomment -%}
-{%- assign tags = include.post.categories | join: " " | split: "," -%}
+{%- assign tags = include.post.tags | join: " " | replace: ", ", "," | split: "," | sort_natural -%}
+{%- if tags contains "ai-generated" -%}
+  {%- assign last = "ai-generated" | split: "," -%}
+  {%- assign tags = tags | join: "," | replace: "ai-generated", "" | split: "," | concat: last -%}
+{%- endif -%}
 {%- if tags.size > 0 -%}
 <ul class="tags" aria-label="Themen">
   {%- for raw in tags -%}
   {%- assign tag = raw | strip -%}
   {%- if tag != "" %}
-  <li><a href="{{ '/' | relative_url }}?q={{ tag | url_encode }}">{{ tag | escape }}</a></li>
+  <li><a href="{{ '/' | relative_url }}?q={{ tag | downcase | replace: ' ', '-' | prepend: '#' | url_encode }}">{{ tag | escape }}</a></li>
   {%- endif -%}
   {%- endfor %}
 </ul>

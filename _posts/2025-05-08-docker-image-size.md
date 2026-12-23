@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Dockerfile: Image Size reduzieren"
-categories: docker, Dockerfile, multi-stage
+tags: docker, dockerfile, multi-stage
 # meta: "Springfield"
 # modified_date: 2016-05-27
 published: true
@@ -17,7 +17,7 @@ Wie kann ein Docker Image verkleinert werden.
 
 ## Sehen wir den folgenden Fall:
 * Ein tar.gz enthält eine Installation Datei von einem Dritten die ausgeführt werden muss.
-* *JFYI: Die sqlanywhere Treiber müssen separat zum Python Package installiert weren*
+* *JFYI: Die sqlanywhere Treiber müssen separat zum Python Package installiert werden*
 
 ### Zum Beispiel so:
 ```Dockerfile
@@ -42,16 +42,16 @@ RUN tar -xzf sqla17_client_linux_x86x64.tar.gz \
 * Da das tar.gz unnötig im finalen Image via Layer 1 geladen wird, können wir das anstatt `copy`, mit `add` direkt entpackt reinkopieren. Macht auf den ersten Blick Sinn.
 * **ABER HALT:** das würde ja heissen, wir haben im Layer 1 das vollständig entpackte Archiv. Wird wohl grösser sein, als nur das tar.gz.
     * Layer 2 wird gleich gross sein, obwohl die Entpackung wegfällt und am Schluss das entpackte wie auch das tar.gz gelöscht wird.
-    * Layer 2 wird in beiden Fällen einfach alle neu installierte beinhalten.
+    * Layer 2 wird in beiden Fällen einfach alles neu Installierte beinhalten.
 
 ↬ Also, in diesem Fall macht ein direktes Entpacken keinen Sinn.
 
 ## Nützliche commands
 ```bash
-# display the compressed size of the final image
+# display the size of the final image
 docker images <image_name>
 
-# display the size of all images -> should be the sum of the total size
+# display the size of all layers -> should be the sum of the total size
 docker history <image_name>
 ```
 
@@ -60,8 +60,8 @@ docker history <image_name>
 
 ↬ Nur solange ich nicht wissen will, was genau alles die Installation verändert, resp. auch bei neuen Versionen der Installationsdatei einfach alles funktionieren soll, nützt mir das auch nicht viel.
 
-# Fazit
+## Fazit
 * Also alles was mal im Container ist, kann man grössentechnisch auch im Container drin belassen.
-* Nichts desto trotz, kann es hübsch sein, wenn man am Schluss nicht mehr gebrauchte Files vom Image entfernt.
-* Natürlich trotzdem, die häufisten Änderungen so spät wie möglich, so dass möglichst viel gecached werden kann.
+* Nichtsdestotrotz, kann es hübsch sein, wenn man am Schluss nicht mehr gebrauchte Files vom Image entfernt.
+* Natürlich trotzdem, die häufigsten Änderungen so spät wie möglich, so dass möglichst viel gecached werden kann.
     * siehe Spring Boot Optimierung für "Fat JAR"s. ([Reusing Docker Layers with Spring Boot](https://www.baeldung.com/docker-layers-spring-boot), [9 Tips for Containerizing Your Spring Boot Code](https://www.docker.com/blog/9-tips-for-containerizing-your-spring-boot-code/))

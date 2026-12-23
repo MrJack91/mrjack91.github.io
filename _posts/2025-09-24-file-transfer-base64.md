@@ -1,7 +1,7 @@
 ---
 layout: post
 # title: "Some articles are just so short that we have to make the footer stick"
-# categories: sap hana, cert, security
+tags: linux, bash, tar, base64
 # meta: "Springfield"
 # modified_date: 2016-05-27
 published: true
@@ -10,7 +10,7 @@ published: true
 
 Transfer files and dirs im Terminal
 
-# Easy transfer in termial
+## Easy transfer im Terminal
 
 ```bash
 # source - terminal 1

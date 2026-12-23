@@ -1,14 +1,14 @@
 ---
 layout: post
 title: "time-cloud: Zeiterfassung im Browser, local-first mit optionalem Cloud-Sync"
-categories: zeiterfassung, pwa, javascript, local-first, pocketbase, turso, sqlite, ai-generated
+tags: zeiterfassung, pwa, javascript, local-first, pocketbase, turso, sqlite, ai-generated
 # meta: "Springfield"
 # modified_date: 2016-05-27
 published: true
 excerpt_separator: <!--end_excerpt-->
 ---
 
-[time-cloud.msh.li](https://time-cloud.msh.li/) ist eine schlanke Zeiterfassung, die komplett im Browser läuft: kein Build, keine Abhängigkeiten, keine Pflicht zum Server. Wer will, synchronisiert die Daten über eine eigene Datenbank (PocketBase, Turso oder Cloudflare D1) zwischen mehreren Geräten.
+[time.msh.li](https://time.msh.li/) ist eine schlanke Zeiterfassung, die komplett im Browser läuft: kein Build, keine Abhängigkeiten, keine Pflicht zum Server. Wer will, synchronisiert die Daten über eine eigene Datenbank (PocketBase, Turso oder Cloudflare D1) zwischen mehreren Geräten.
 
 <!--end_excerpt-->
 
@@ -106,7 +106,7 @@ Die App ist statisch, das Deployment entsprechend simpel:
 rsync -avmc --delete --delete-excluded \
   --chmod=Du=rwx,Dgo=rx,Fu=rw,Fgo=r \
   --filter='merge .rsyncignore' \
-  ./ /var/www/time-cloud.msh.li/
+  ./ /var/www/time.msh.li/
 ```
 
 ## Tests
