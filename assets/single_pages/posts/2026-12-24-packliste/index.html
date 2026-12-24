@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="de-CH"><head><meta charset="utf-8">
+<title>Packliste</title>
+<meta name="claude:search" content="Interaktive Packliste für Ferien mit Profilen für mehrere Personen. Abgehakte Punkte wandern ins Archiv, eigene Punkte pro Gruppe ergänzen, Stand bleibt im Browser gespeichert. Gruppen: Handgepäck, Allgemeines, Körperpflege, Reiseapotheke, Bekleidung, Winter-, Bade-, Wanderferien, Fahrrad, Camping, Ferienwohnung, Auto- und Flugreise. Auch: Checkliste, Reisevorbereitung.">
+<meta name="theme-color" content="#faf4ed" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#191724" media="(prefers-color-scheme: dark)">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=Marcellus&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#faf4ed,#191724);--surface:light-dark(#fffaf3,#1f1d2e);--overlay:light-dark(#f2e9e1,#26233a);--ink:light-dark(#575279,#e0def4);--soft:light-dark(#797593,#908caa);--mute:light-dark(#9893a5,#6e6a86);--line:light-dark(#dfdad9,#403d52);--hl:light-dark(#f4ede8,#21202e);--acc:light-dark(#d7827e,#ebbcba);--iris:light-dark(#907aa9,#c4a7e7);--pine:light-dark(#286983,#31748f);--foam:light-dark(#56949f,#9ccfd8);--love:light-dark(#b4637a,#eb6f92)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 "Hanken Grotesk",system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+main{max-width:640px;margin:auto;padding:0 max(16px,env(safe-area-inset-left)) 96px}
+h1,h2{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.1;margin:0}
+h1{font-size:30px}h2{font-size:22px;margin:30px 0 4px;color:var(--iris)}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--iris);outline-offset:2px}
+.n{font-size:14px;color:var(--soft)}
+
+header{position:sticky;top:0;z-index:2;background:var(--bg);padding:16px 0 0;border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.tabs{display:flex;gap:20px;overflow-x:auto;scrollbar-width:none;margin-top:8px}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;color:var(--soft);border-bottom:2px solid transparent;min-height:42px;white-space:nowrap}
+.tabs button[aria-pressed=true]{color:var(--ink);font-weight:600;border-color:var(--acc)}
+.tabs .add{font-size:22px;line-height:1;padding:0 4px}
+.bar{height:2px;background:var(--line);margin:0 -1px}
+.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
+.tools{display:flex;gap:4px 14px;flex-wrap:wrap}
+.tools #fold{margin-left:auto}
+.tools button{color:var(--soft);font-size:13px;min-height:32px}
+.tools button:hover,.tabs button:hover{color:var(--ink)}
+
+.g{border-bottom:1px solid var(--line)}
+.gh{display:flex;align-items:center;gap:10px;width:100%;min-height:50px;text-align:left;font-weight:600}
+.gh span{flex:1}
+.gh small{font-weight:400;color:var(--foam);font-size:14px}
+.gh::after{content:"";width:7px;height:7px;border:solid var(--mute);border-width:0 1.5px 1.5px 0;transform:rotate(45deg) translate(-2px,-2px);transition:transform .15s}
+.g.closed .gh::after{transform:rotate(-45deg)}
+.g.closed .gb{display:none}
+ul{list-style:none;margin:0;padding:0}
+.it{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:7px 0;text-align:left;border-top:1px solid var(--line)}
+.it::before{content:"";flex:none;width:20px;height:20px;border:1.5px solid var(--mute);border-radius:5px;transition:border-color .15s}
+.it:hover::before{border-color:var(--acc)}
+.it:active{background:var(--hl)}
+.it span{flex:1}
+.it em{display:block;font-style:normal;font-size:13px;color:var(--soft)}
+li{display:flex;align-items:center}
+.x{flex:none;width:40px;min-height:44px;color:var(--mute);font-size:20px;border-top:1px solid var(--line)}
+.x:hover{color:var(--love)}
+.add-in{display:block;width:100%;border:0;border-top:1px solid var(--line);background:none;min-height:44px;padding:0 0 0 32px;margin-bottom:6px}
+.add-in::placeholder{color:var(--mute)}
+.add-in:focus,.add-in:focus-visible{outline:0;border-top-color:var(--acc)}
+.empty{padding:10px 0 12px 32px;color:var(--soft);font-size:14px;border-top:1px solid var(--line)}
+
+.arch{margin-top:36px}
+.arch h2{margin:0}
+.arch .gh span{font-family:Marcellus,Georgia,serif;font-weight:400;font-size:22px}
+.arch h3{font-size:14px;font-weight:600;color:var(--soft);margin:14px 0 2px}
+.arch .it{color:var(--mute)}
+.arch .it span{text-decoration:line-through;text-decoration-color:var(--mute)}
+.arch .it::before{content:"✓";background:var(--pine);border-color:var(--pine);color:light-dark(#faf4ed,#e0def4);font-size:13px;font-weight:600;line-height:17px;text-align:center}
+
+.toast{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:3;display:flex;gap:16px;align-items:center;max-width:calc(100% - 32px);background:var(--overlay);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px 16px;font-size:14px;box-shadow:0 4px 16px #0002}
+.toast span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.toast button{color:var(--love);font-weight:600;text-decoration:underline;flex:none}
+.toast[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<main>
+<header>
+ <div class="top"><h1>Packliste</h1><span class="n" id="cnt"></span></div>
+ <div class="tabs" id="tabs" role="group" aria-label="Profil"></div>
+ <div class="tools">
+  <button data-a="ren">Umbenennen</button><button data-a="reset">Zurücksetzen</button><button data-a="del">Löschen</button><button data-a="fold" id="fold"></button>
+ </div>
+ <div class="bar"><i id="bar"></i></div>
+</header>
+<div id="list"></div>
+<section class="arch g" id="arch"></section>
+<p class="n" style="margin-top:28px">Grundlage: Checkliste Reisevorbereitungen von unsereferien.ch, mit eigenen Ergänzungen. Der Stand wird nur in diesem Browser gespeichert.</p>
+</main>
+<div class="toast" id="toast" hidden role="status"><span id="tmsg"></span><button id="undo">Rückgängig</button></div>
+
+<script>
+{
+// Liste: Gruppen mit Punkten, Text nach "|" ist eine Zusatzzeile.
+const DATA=[
+{h:'Packliste',g:[
+{id:'hand',t:'Handgepäck',i:['Reiseunterlagen|Flug-, Bahntickets, Reservierungen, Bestätigungen, Gutscheine','Reisepass / ID','Visum','Fremdwährung mit Kleingeld','Schweizer Franken, Kreditkarten, EC-Karte, Schecks','SBB ½-Tax-Abo, Junior Karte','Mobiltelefon (PIN gemerkt)','Führerausweis','Krankenversicherung, Impfausweis','Reiseversicherungsunterlagen','Adressbuch, Schreibsachen, Notizblock','Stadtpläne, Landkarten','Ersatzbrille / Kontaktlinsen','Notfall Telefonnummern','Persönliche Medikamente','Foto oder Videokamera','MP3-Player, CD-Player, Kopfhörer','Kopfhörer Flugi','Reiseproviant, Bonbons, Kaugummi','Alles wichtige fürs Baby / Kind (Wickeltasche)','Kofferschlüssel','Schloss','Reiselektüre','Taschentücher / Erfrischungstücher','Taschenmesser|nicht bei Flugreise','Sonnenbrille','Schlafbrille','Kleines Kopfkissen oder Genickstütze','Ohrenstöpsel']},
+{id:'allg',t:'Allgemeines',i:['Reiseführer, Kartenmaterial','Sprachführer, Wörterbuch','Unterhaltung|Reise- und Gesellschaftsspiele, Bücher, Zeitschriften, Rätselhefte','div. Ladegeräte|Foto, Video, Notebook, Handy, MP3-Player','Fotoapparat / Videoausrüstung / Feldstecher','Objektive, Filter','Blitzgeräte, Stativ, Reinigungsmaterial','Batterien, Akkus inkl. Ladegerät','Speicherkarten, Festplatte','Notebook','Steckdosen-Adapter','Ersatzbrille, Putztücher','Reisewecker','Taschenlampe','Brustbeutel / Bauchtasche für Geld und wichtige Dokumente','MP3-Player, CD-Player, CDs, Kopfhörer','Nähzeug, Sicherheitsnadeln','Feuerzeug / Streichholz','Kleines Werkzeugetui','Karabiner','Klemmerli','Wasserfilter','Regenschirm','Handtasche, Kleiner Rucksack','Moskitonetz','Kerzen (Mückenkerzen)','Schere, Schnur, Klebestift','Waschmittel, Packbeutel für Schmutzwäsche','Reisebügeleisen','Kleiderbürste','Schuhputzzeug','WC-Papier (sicher ist sicher)','Kopien aller wichtigen Papiere|an getrenntem Ort aufbewahren']},
+{id:'pfl',t:'Körperpflege',i:['Necessaire','Zahnbürste, Zahnpaste, Zahnseide','Kamm, Bürste','Haarpflegeprodukte|Shampoo, Pflegespülung, Haarspray','Duschgel, Seife','Hautcremes, -lotion','Sonnencreme, After-Sun','Deodorant, Parfum','Lippenpflege','Kosmetika','Handspiegel','Rasierutensilien','Kontaktlinsen, -pflege','Nagelschere, -feile','Wattestäbchen','Tampons, Binden','Haargummi, -spangen','Taschentücher','Verhütungsmittel','Reiseföhn','Handtücher','Waschlappen']},
+{id:'apo',t:'Reiseapotheke',i:['Apotheke','Aftenmittel']}
+]},
+{h:'Bekleidung',g:[
+{id:'kl',t:'Allgemein',i:['Unterwäsche','Socken, Strümpfe','Tops, T-Shirt','Blusen, Hemden','Pullover','Hosen','Röcke','Pyjama / Nachthemd','Trainer / Sportbekleidung, Sportschuhe','Badesachen|Badetuch, Badehose, Bikini, Badeschuhe, Bademantel','Jacke / Mantel','Regenkleidung (Hose, Jacke)','Feste Schuhe, leichte Schuhe, Hausschuhe','Sonnenhut / Kopftuch','Kopftuch Buffalo','Gürtel, Hosenträger','Schmuck','Abendkleidung']},
+{id:'win',t:'Winterferien',i:['Lange Unterwäsche / Thermounterwäsche','Strumpfhosen','Mütze, Stirnband','Handschuhe','Schal, Halstuch','Skisocken','Warme Pullover','Skihose, -jacke, -anzug','Winterschuhe','Ski, Stöcke, Snowboard, Langlaufski','Skischuhe, Snowboardboots, Langlaufschuhe','Skiwachs mit Zubehör','Schlittschuhe, Schoner','Bob, Schlitten','Ski-Helm, Ski-Brille','Gesichtsmaske','Rückenprotektor','Ski-Pass, Karten für Skikurs','ev. Schneeschaufel']},
+{id:'bad',t:'Badeferien',i:['Badetasche / Rucksack für den Strand','Badehose, Badeanzug, Bikini','Laikra orange','Badeschuhe','Strandmatte, Strandtuch','Klappstuhl','Sonnenschirm, Windschutz','Sonnenhut','Sandalen, Flip Flops, Badelatschen','Luftmatratze, Luftpumpe','Schwimmring, Schwimmflügel, Schwimmtier','Taucherbrille, Schnorchel, Flossen','Strandspiele|Drachen, Ball, Sandspielsachen, Boccia, Frisbee','Kühltasche','Mittel zum Entfernen von Teerflecken']},
+{id:'wan',t:'Wanderferien',i:['Trinkflasche','Notfall-Apotheke','Wanderstöcke','Wanderrucksack inkl. Regenschutz','Wanderjacke','Wanderhose (Zip-Hose)','Wandersocken','Wander- oder Bergschuhe','Taschenmesser','Beutel für Abfall','Hut oder Mütze','Verpflegung','Besteck','Kleine Isomatte','Kompass / Höhenmeter','Wanderkarte']}
+]},
+{h:'Spezial',g:[
+{id:'velo',t:'Fahrrad',i:['Fahrrad','Fahrradhelm','Fahrradtaschen, Lenkertasche inkl. Regenhülle','Kartenhalter','Luftpumpe','Fahrradschloss','Getränkehalter, Flasche','Fahrradhose, -trikot, -handschuhe','Sportliche Kleider','Regensachen','Fahrradsitz, Fahrradanhänger','Ersatzschlauch, Flickzeug, Mantelheber','Werkzeug, Lappen','Ersatzbirne']},
+{id:'zelt',t:'Camping mit dem Zelt',i:['Gültige Campingkarte','Zelt','Heringe, Gummihammer, Klapp-Spaten','Zeltunterlage','Zeltschnur','Luftmatratze, Isomatte, Liegebett','Luftpumpe','Schlafsack','Kopfkissen','Lange Unterhosen','Beleuchtung|Öl-, Gas-, Petroleumlampe inkl. Brennstoff','Wäscheleine, -klammern','Reparaturset, Werkzeug','Klappspaten','Klappstühle, -tisch','Campingkocher','Brennstoff für Kocher','Pfannen mit Deckel, Bratpfanne','Geschirr (Teller, Tasse, Becher)','Besteck (Messer, Gabel, Esslöffel, Kaffeelöffel)','Schöpflöffel, Salatbesteck, Kochlöffel, Bratschaufel','Brot-, Fleisch-, Gemüsemesser','Gläser','Schüsseln / Schalen','Frischhalte-Dosen','Holzbrett, Schneidebrett','Dosenöffner, Korkenzieher, Flaschenöffner','Kartoffelschäler','Messbecher','Grill, Kohle, Anzünder, Grillbesteck','Plastik- / Mülltüten','Abwaschbecken, Abwaschbürste, -lappen, -mittel, Geschirrtuch','Sieb','Alu-, Frischhaltefolie','Beutelclips','Haushaltspapier','Eimer','Handfeger, Schaufel','Feuerzeug, Streichhölzer','Fliegenklatsche','Toilettenpapier, Kleenex','Sicherheitsnadel','Sonnenschutz, -schirm inkl. Ständer','Windschutz','Thermoskanne, Trinkflasche','Tischdecke','Topflappen, Griffzange','Kaffeefilter','Schnur, Schere','Verlängerungskabel, Kabeltrommel','Kühlbox, Kühlelemente','Wasseraufbereitungstabletten, -filter','Wasserbehälter, Kanister','Wasserkocher','Taschenmesser','Aschenbecher','Gewürze','Lebensmittel für 1-2 Tage']},
+{id:'fewo',t:'Ferienwohnung',n:'Ausstattung vorher mit dem Anbieter klären.',i:['Handtücher, Waschlappen','Geschirrtücher','Bettwäsche','Telefon','Radio, Fernseher','Kaffeemaschine, Filtertüten','Backofen','Kochgeschirr (Dampfkochtopf)','Waschmaschine, Waschmittel, Wäscheleine, Klammern','Geschirrwaschmaschine, Spülmittel','Spüllappen, Abwaschbürste','Alu-, Frischhaltefolie','Frischhalte-Dosen','Gewürze','Kartoffelschäler','Bratschaufel','Brotmesser','Plastikgeschirr (Kinder)','Haushaltspapier','WC-Papier','Haushaltsschere','Bügeleisen','Wäschesack','Allzweckbeutel','Müllsäcke','Beutelclips','Staubsauger, Putzsachen','Fahrräder (Verleih im Ort?)','Gartenmöbel, Sonnenschirm','Lebensmittel für 1-2 Tage']},
+{id:'auto',t:'Autoreise',i:['Reserve Autoschlüssel','Infos über Verkehrs- und Temporegeln im Zielland','Fahrzeugpapiere','Betriebsanleitung für das Auto','(Internationaler) Führerschein','Schutzbrief, Versicherungsunterlagen','Grüne Versicherungskarte fürs Ausland','Internationales Unfallprotokoll','Vignette / Mautkarte','Parkscheibe','Warnweste','Pannendreieck','Abschleppseil','Überbrückungskabel','Wolldecke (plastifiziert)','Reserve Öl','Navigationssystem (inkl. Karten des Ziellandes)','Strassenkarte','Taschenlampe','Erste Hilfe Koffer / Verbandkasten','Ersatzreifen, Wagenheber','Spanngurte','Dachgepäckträger / Gepäckbox','CDs / DVDs','Kühlbox (evtl. mit 12V Anschluss)','Kotztüten','Getränke / Essen für unterwegs','Reservekanister','Gepäck sicher verstaut','Auto prüfen|Reifendruck inkl. Reserverad, Öl, Wasser, Beleuchtung, Batterie, Scheibenwischer, vollgetankt','Im Winter|Schneeketten, Eiskratzer, Schneebesen, Abdeckung Windschutzscheibe, Enteiser']},
+{id:'flug',t:'Flugreise',i:['Gepäck beschriften','Gepäck abwiegen|Mehrkosten bei Übergewicht','Max. Grösse und Gewicht des Handgepäcks beachten','Alle Wertgegenstände und wichtigen Dokumente im Handgepäck','Flüssigkeiten in transparentem 1-Liter-Beutel|max. 100 ml pro Behälter','Filme gehören ins Handgepäck','Dringend Benötigtes ins Handgepäck|grosses Gepäck kann verspätet ankommen']}
+]}];
+
+const KEY='packliste',$=i=>document.getElementById(i);
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const newProfile=name=>({id:uid(),name,done:{},extra:[],closed:[]});
+
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!Array.isArray(S.profiles)||!S.profiles.length){const p=newProfile('Ich');S={cur:p.id,profiles:[p]}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const P=()=>S.profiles.find(p=>p.id===S.cur)||(S.cur=S.profiles[0].id,S.profiles[0]);
+
+// Punkte einer Gruppe: Grundliste + eigene Punkte des Profils
+const items=(g,p)=>g.i.map(s=>{const[t,e]=s.split('|');return{id:g.id+':'+t,t,e}})
+ .concat(p.extra.filter(x=>x.g===g.id).map(x=>({id:x.id,t:x.t,own:1})));
+
+const row=(it,act)=>`<li><button class="it" data-a="${act}" data-id="${esc(it.id)}"><span>${esc(it.t)}${it.e?`<em>${esc(it.e)}</em>`:''}</span></button>${it.own?`<button class="x" data-a="rm" data-id="${esc(it.id)}" aria-label="${esc(it.t)} löschen">×</button>`:''}</li>`;
+
+function draw(){
+ const p=P();let all=0,done=0,arch='';
+ $('tabs').innerHTML=S.profiles.map(q=>`<button data-a="prof" data-id="${q.id}" aria-pressed="${q.id===p.id}">${esc(q.name)}</button>`).join('')+'<button class="add" data-a="new" aria-label="Neues Profil">+</button>';
+ $('list').innerHTML=DATA.map(sec=>`<h2>${sec.h}</h2>`+sec.g.map(g=>{
+  const its=items(g,p),open=its.filter(i=>!p.done[i.id]),got=its.filter(i=>p.done[i.id]);
+  all+=its.length;done+=got.length;
+  if(got.length)arch+=`<h3>${g.t}</h3><ul>${got.map(i=>row(i,'back')).join('')}</ul>`;
+  return `<div class="g${p.closed.includes(g.id)?' closed':''}"><button class="gh" data-a="tog" data-id="${g.id}" aria-expanded="${!p.closed.includes(g.id)}"><span>${g.t}</span><small>${open.length?open.length:'✓'}</small></button><div class="gb">${g.n?`<p class="n" style="margin:0 0 8px">${g.n}</p>`:''}${open.length?`<ul>${open.map(i=>row(i,'pack')).join('')}</ul>`:'<p class="empty">Alles gepackt</p>'}<input class="add-in" data-g="${g.id}" placeholder="+ Punkt hinzufügen" enterkeyhint="done" aria-label="Punkt zu ${g.t} hinzufügen"></div></div>`;
+ }).join('')).join('');
+ const ac=p.closed.includes('_arch');
+ $('arch').className='arch g'+(ac?' closed':'');
+ $('arch').innerHTML=`<button class="gh" data-a="tog" data-id="_arch" aria-expanded="${!ac}"><span>Archiv</span><small>${done}</small></button><div class="gb">${arch||'<p class="empty" style="padding-left:0">Noch nichts abgehakt.</p>'}</div>`;
+ $('cnt').textContent=`${done} / ${all} gepackt`;
+ $('bar').style.width=(all?done/all*100:0)+'%';
+ const allClosed=DATA.every(s=>s.g.every(g=>p.closed.includes(g.id)));
+ $('fold').textContent=allClosed?'Alle aufklappen':'Alle zuklappen';
+ $('fold').dataset.open=allClosed?'1':'';
+}
+
+let tt,last;
+function toast(msg,undo){
+ last=undo;$('tmsg').textContent=msg;$('toast').hidden=false;
+ clearTimeout(tt);tt=setTimeout(()=>{$('toast').hidden=true;last=null},4000);
+}
+$('undo').onclick=()=>{if(last){last();save();draw()}$('toast').hidden=true};
+
+const nameOf=id=>{for(const s of DATA)for(const g of s.g)for(const it of items(g,P()))if(it.id===id)return it.t;return''};
+
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-a]');if(!b)return;
+ const p=P(),id=b.dataset.id;
+ switch(b.dataset.a){
+  case 'pack':p.done[id]=1;toast(`${nameOf(id)} gepackt`,()=>delete p.done[id]);break;
+  case 'back':delete p.done[id];break;
+  case 'rm':{const x=p.extra.find(x=>x.id===id),wasDone=p.done[id];p.extra=p.extra.filter(x=>x.id!==id);delete p.done[id];
+   toast(`${x.t} gelöscht`,()=>{p.extra.push(x);if(wasDone)p.done[id]=1});break}
+  case 'tog':p.closed=p.closed.includes(id)?p.closed.filter(c=>c!==id):[...p.closed,id];break;
+  case 'fold':{const gs=DATA.flatMap(s=>s.g.map(g=>g.id)),arch=p.closed.filter(c=>c==='_arch');p.closed=b.dataset.open?arch:[...arch,...gs];break}
+  case 'prof':S.cur=id;break;
+  case 'new':{const n=prompt('Name des Profils');if(!n||!n.trim())return;const q=newProfile(n.trim());S.profiles.push(q);S.cur=q.id;break}
+  case 'ren':{const n=prompt('Neuer Name',p.name);if(!n||!n.trim())return;p.name=n.trim();break}
+  case 'reset':if(!confirm(`Alle Punkte von «${p.name}» zurück auf die Liste holen?`))return;
+   {const d=p.done;p.done={};toast('Liste zurückgesetzt',()=>p.done=d)}break;
+  case 'del':if(S.profiles.length<2){alert('Das letzte Profil kann nicht gelöscht werden.');return}
+   if(!confirm(`Profil «${p.name}» mit allen eigenen Punkten löschen?`))return;
+   S.profiles=S.profiles.filter(q=>q!==p);S.cur=S.profiles[0].id;break;
+  default:return;
+ }
+ save();draw();
+});
+
+document.addEventListener('keydown',e=>{
+ const inp=e.target;if(!inp.matches||!inp.matches('.add-in')||e.key!=='Enter')return;
+ const t=inp.value.trim();if(!t)return;
+ const g=inp.dataset.g;P().extra.push({id:'x:'+uid(),g,t});save();draw();
+ document.querySelector(`.add-in[data-g="${g}"]`).focus();
+});
+
+draw();
+}
+</script>
+</body></html>
