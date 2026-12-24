@@ -10,7 +10,7 @@ Mein Rezept für Sauerteigbrot aus dem Gusseisentopf: morgens um 09:00 den Start
 
 <!--end_excerpt-->
 
-↪ [Sauerteigbrot-Rezept öffnen]({{ '/assets/single_pages/posts/2026-12-23-sauerteigbrot/' | relative_url }})
+↪ [Sauerteigbrot-Rezept öffnen]({{ '/brot/' | relative_url }}){:target="_blank" rel="noopener"}
 
 Inhalt:
 * Grundrezept für 1 oder 2 Brote, inkl. optionaler Saaten
