@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="de-CH"><head><meta charset="utf-8">
 <title>Sauerteigbrot</title>
-<meta name="claude:search" content="Rezept für Sauerteigbrot aus dem Gusseisentopf mit Zeitplan über zwei Tage. Menge (1 oder 2 Brote) und eine von drei Mehlmischungen wählen, die Zutaten passen sich an. Schlichte weisse Seite mit feinen Linien. Auch: Brotrezept, Backplan, Sourdough.">
+<meta name="claude:search" content="Rezept für Sauerteigbrot aus dem Gusseisentopf mit Zeitplan über zwei Tage. Grundrezept mit 400 g Mehl und 260 ml Wasser für 1 oder 2 Brote, dazu drei Mehlmischungen als Variationen. Schlichte weisse Seite mit feinen Linien. Auch: Brotrezept, Backplan, Sourdough.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=Marcellus&display=swap">
 <style>
@@ -27,32 +27,29 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 @media(min-width:820px){.cols{grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:60px}}
 dl{margin:6px 0 20px}
 dl div{display:flex;justify-content:space-between;gap:16px;padding:7px 0;border-bottom:1px solid var(--line)}
-dd{margin:0;font-weight:600;white-space:nowrap}
+dd{margin:0;flex:none;font-weight:600;white-space:nowrap}
 .ing h2{margin-bottom:14px}
 </style>
 <h1>Sauerteigbrot</h1>
 <p class="n" style="margin-top:6px">Start 09:00, Brot anschneiden am nächsten Tag ab ca. 11:30</p>
 <div class="pick">
 <div role="group" aria-label="Menge" id="qty"><button aria-pressed="true">1 Brot</button><button aria-pressed="false">2 Brote</button></div>
-<div role="group" aria-label="Mehlmischung" id="mix"><button aria-pressed="true">Klassiker</button><button aria-pressed="false">Mild-nussig</button><button aria-pressed="false">Kräftig</button></div>
 </div>
 
 <div class="cols">
 <section class="ing">
-<h2>Zutaten</h2>
+<h2>Grundrezept</h2>
 <h3>Starter füttern</h3>
 <dl>
 <div><dt>Anstellgut</dt><dd>30 g</dd></div>
-<div><dt>Mehl</dt><dd data-v="50 g|100 g">50 g</dd></div>
+<div><dt>Roggenmehl</dt><dd data-v="50 g|100 g">50 g</dd></div>
 <div><dt>Wasser, warm</dt><dd data-v="50 g|100 g">50 g</dd></div>
 </dl>
 <h3>Hauptteig</h3>
 <dl>
 <div><dt>Starter, aktiv</dt><dd data-v="100 g|200 g">100 g</dd></div>
-<div><dt id="f0">Weizen-Ruchmehl</dt><dd id="g0">240 g</dd></div>
-<div><dt id="f1">Weizen-Vollkornmehl</dt><dd id="g1">100 g</dd></div>
-<div><dt id="f2">Roggen-Vollkornmehl</dt><dd id="g2">60 g</dd></div>
-<div><dt>Wasser, warm</dt><dd id="w">280–295 ml</dd></div>
+<div><dt>Mehl <small>beliebig gemischt</small></dt><dd data-v="400 g|800 g">400 g</dd></div>
+<div><dt>Wasser, warm</dt><dd data-v="260 ml|520 ml">260 ml</dd></div>
 <div><dt>Salz</dt><dd data-v="12 g|24 g">12 g</dd></div>
 </dl>
 <h3>Saaten, optional</h3>
@@ -60,6 +57,7 @@ dd{margin:0;font-weight:600;white-space:nowrap}
 <div><dt>Leinsamen, Sonnenblumenkerne oder Sesam</dt><dd data-v="20–40 g|40–80 g">20–40 g</dd></div>
 </dl>
 <p class="n">Separat mit gleich viel heissem Wasser übergiessen (40 g + 40 ml), 1–2 h quellen lassen, dann unterheben. Dieses Wasser zählt nicht zur Teigmenge.</p>
+<p class="n" style="margin-top:14px">Bewährte Mehlmischungen mit angepasster Wassermenge: <a href="#variationen">Variationen</a></p>
 </section>
 
 <section>
@@ -68,13 +66,15 @@ ol{list-style:none;margin:8px 0 28px;padding:0}
 li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;padding:11px 0;border-bottom:1px solid var(--line)}
 time{color:var(--acc);font-weight:600}
 li p{margin-top:2px}
+li .z{color:var(--soft);font-size:14px;margin-bottom:4px}
+a{color:var(--acc)}
 .fold{display:flex;flex-wrap:wrap;gap:2px 18px}
 </style>
 <h2>Tag 1: Teig</h2>
 <ol>
-<li><time>09:00</time><div><h3>Starter füttern</h3><p>Anstellgut, Mehl und warmes Wasser im Glas verrühren, Deckel locker auflegen. <b data-v="6 h|7–7.5 h (bei 26 °C im Ofen mit Licht: 6 h)">6 h</b> warm ruhen, bis das Volumen verdoppelt und voller Blasen ist.</p><p class="n" id="late" hidden>Ohne Ofenwärme verschieben sich alle weiteren Zeiten um 1–1.5 h.</p></div></li>
-<li><time>15:00</time><div><h3>Mischen</h3><p><b>30 g</b> Starter im Glas lassen, fest verschliessen, in den Kühlschrank. Salz im warmen Wasser auflösen, <b data-v="100 g|200 g">100 g</b> Starter einrühren, Mehl klumpenfrei untermischen. <b>30 Min.</b> abgedeckt ruhen.</p></div></li>
-<li><time>15:35</time><div><h3>4× dehnen und falten</h3><p>Mit feuchten Händen alle 4 Seiten dehnen und zur Mitte klappen.</p><p class="fold"><b>15:35</b><b>16:05</b><b>16:35</b><b>17:05</b></p></div></li>
+<li><time>09:00</time><div><h3>Starter füttern</h3><p class="z" data-v="30 g Anstellgut · 50 g Roggenmehl · 50 g Wasser|30 g Anstellgut · 100 g Roggenmehl · 100 g Wasser">30 g Anstellgut · 50 g Roggenmehl · 50 g Wasser</p><p>Den Starter immer mit Roggenmehl füttern: Anstellgut, Roggenmehl und warmes Wasser im Glas verrühren, Deckel locker auflegen. <b data-v="6 h|7–7.5 h (bei 26 °C im Ofen mit Licht: 6 h)">6 h</b> warm ruhen, bis das Volumen verdoppelt und voller Blasen ist.</p><p class="n" id="late" hidden>Ohne Ofenwärme verschieben sich alle weiteren Zeiten um 1–1.5 h.</p></div></li>
+<li><time>15:00</time><div><h3>Mischen</h3><p class="z" data-v="100 g Starter · 400 g Mehl · 260 ml Wasser · 12 g Salz|200 g Starter · 800 g Mehl · 520 ml Wasser · 24 g Salz">100 g Starter · 400 g Mehl · 260 ml Wasser · 12 g Salz</p><p><b>30 g</b> Starter im Glas lassen, fest verschliessen, in den Kühlschrank. Salz im warmen Wasser auflösen, übrigen Starter einrühren, Mehl klumpenfrei untermischen. <b>30 Min.</b> abgedeckt ruhen.</p></div></li>
+<li><time>15:35</time><div><h3>4× dehnen und falten</h3><p class="z" data-v="Optional: 20–40 g Saaten, gequollen|Optional: 40–80 g Saaten, gequollen">Optional: 20–40 g Saaten, gequollen</p><p>Mit feuchten Händen alle 4 Seiten dehnen und zur Mitte klappen.</p><p class="fold"><b>15:35</b><b>16:05</b><b>16:35</b><b>17:05</b></p></div></li>
 <li><time>17:05</time><div><h3>Stockgare</h3><p>Abgedeckt ca. <b>2 h</b> bei ca. <b>26 °C</b> (Ofen nur mit Licht), bis der Teig <b>30–50 %</b> grösser ist.</p></div></li>
 <li><time>19:00</time><div><h3>Formen</h3><p><span data-v="|Teig halbieren. ">​</span>Auf bemehlter Fläche straff rundwirken, mit der Naht nach oben ins bemehlte Gärkörbchen legen.</p></div></li>
 <li><time>19:15</time><div><h3>Kühlschrank</h3><p>Gut abdecken (Plastiksack), <b>8–16 h</b> kaltstellen.</p></div></li>
@@ -97,40 +97,40 @@ li p{margin-top:2px}
 .three dl{margin:6px 0 0}.three dl div{padding:4px 0;border:0}
 .three dl .r{border-top:1px solid var(--line);margin-top:4px;padding-top:8px}
 </style>
-<section class="mix">
-<h2>Die drei Mehlmischungen</h2>
+<section class="mix" id="variationen">
+<h2>Variationen</h2>
+<p class="n" style="margin-top:6px">Nur Mehlmischung und Wassermenge ändern sich, alles andere bleibt wie im Grundrezept.</p>
 <div class="three">
 <article><h3>Klassiker</h3><p class="n">Ausgewogen, würzig und luftig</p><dl>
-<div><dt>Weizen-Ruchmehl</dt><dd>60 %</dd></div><div><dt>Weizen-Vollkorn</dt><dd>25 %</dd></div><div><dt>Roggen-Vollkorn <small>oder dunkles Roggenmehl</small></dt><dd>15 %</dd></div>
-<div class="r"><dt>Direktes Wasser</dt><dd>70–74 %</dd></div><div><dt>Hydration mit Starter</dt><dd>73–76 %</dd></div></dl></article>
+<div><dt>Weizen-Ruchmehl <small>60&nbsp;%</small></dt><dd data-v="240 g|480 g">240 g</dd></div>
+<div><dt>Weizen-Vollkorn <small>25&nbsp;%</small></dt><dd data-v="100 g|200 g">100 g</dd></div>
+<div><dt>Roggen-Vollkorn <small>oder dunkles Roggenmehl, 15&nbsp;%</small></dt><dd data-v="60 g|120 g">60 g</dd></div>
+<div class="r"><dt>Wasser <small data-v="+20–35 ml|+40–70 ml">+20–35 ml</small></dt><dd data-v="280–295 ml|560–590 ml">280–295 ml</dd></div><div><dt>Hydration mit Starter</dt><dd>73–76 %</dd></div></dl></article>
 <article><h3>Mild-nussig</h3><p class="n">Etwas heller, sehr aromatisch</p><dl>
-<div><dt>Halbweissmehl <small>oder Ruchmehl</small></dt><dd>60 %</dd></div><div><dt>Urdinkel-Vollkorn</dt><dd>30 %</dd></div><div><dt>Roggenmehl</dt><dd>10 %</dd></div>
-<div class="r"><dt>Direktes Wasser</dt><dd>66–69 %</dd></div><div><dt>Hydration mit Starter</dt><dd>70–72 %</dd></div></dl></article>
+<div><dt>Halbweissmehl <small>oder Ruchmehl, 60&nbsp;%</small></dt><dd data-v="240 g|480 g">240 g</dd></div>
+<div><dt>Urdinkel-Vollkorn <small>30&nbsp;%</small></dt><dd data-v="120 g|240 g">120 g</dd></div>
+<div><dt>Roggenmehl <small>10&nbsp;%</small></dt><dd data-v="40 g|80 g">40 g</dd></div>
+<div class="r"><dt>Wasser <small data-v="+5–15 ml|+10–30 ml">+5–15 ml</small></dt><dd data-v="265–275 ml|530–550 ml">265–275 ml</dd></div><div><dt>Hydration mit Starter</dt><dd>70–72 %</dd></div></dl></article>
 <article><h3>Kräftig</h3><p class="n">Dunkel, ballaststoffreich, gut gelockert</p><dl>
-<div><dt>Weizen-Ruchmehl</dt><dd>45 %</dd></div><div><dt>Weizen-Vollkorn</dt><dd>35 %</dd></div><div><dt>Roggen-Vollkorn</dt><dd>20 %</dd></div>
-<div class="r"><dt>Direktes Wasser</dt><dd>74–79 %</dd></div><div><dt>Hydration mit Starter</dt><dd>76–80 %</dd></div></dl></article>
+<div><dt>Weizen-Ruchmehl <small>45&nbsp;%</small></dt><dd data-v="180 g|360 g">180 g</dd></div>
+<div><dt>Weizen-Vollkorn <small>35&nbsp;%</small></dt><dd data-v="140 g|280 g">140 g</dd></div>
+<div><dt>Roggen-Vollkorn <small>20&nbsp;%</small></dt><dd data-v="80 g|160 g">80 g</dd></div>
+<div class="r"><dt>Wasser <small data-v="+35–55 ml|+70–110 ml">+35–55 ml</small></dt><dd data-v="295–315 ml|590–630 ml">295–315 ml</dd></div><div><dt>Hydration mit Starter</dt><dd>76–80 %</dd></div></dl></article>
 </div>
-<p class="n">Bei frisch gemahlenem Mehl den unteren Wasserwert wählen. Grundrezept ohne Mischung: 260 g Wasser auf 400 g Mehl.</p>
+<p class="n">Bei frisch gemahlenem Mehl den unteren Wasserwert wählen.</p>
 </section>
 </main>
 <script>
 {
-const M=[
- [['Weizen-Ruchmehl',240],['Weizen-Vollkornmehl',100],['Roggen-Vollkornmehl',60],[280,295]],
- [['Halbweissmehl',240],['Urdinkel-Vollkornmehl',120],['Roggenmehl',40],[265,275]],
- [['Weizen-Ruchmehl',180],['Weizen-Vollkornmehl',140],['Roggen-Vollkornmehl',80],[295,315]]];
-const $=i=>document.getElementById(i);
-let s={q:0,m:0};
-try{const o=JSON.parse(localStorage.getItem('brot'));if(o&&[0,1].includes(o.q)&&M[o.m])s={q:o.q,m:o.m}}catch(e){}
+const $=i=>document.getElementById(i),B=[...$('qty').children];
+let q=0;
+try{const o=JSON.parse(localStorage.getItem('brot'));if(o&&[0,1].includes(o.q))q=o.q}catch(e){}
 const draw=()=>{
- const k=s.q+1,m=M[s.m];
- document.querySelectorAll('[data-v]').forEach(e=>e.textContent=e.dataset.v.split('|')[s.q]);
- for(let i=0;i<3;i++){$('f'+i).textContent=m[i][0];$('g'+i).textContent=m[i][1]*k+' g'}
- $('w').textContent=m[3][0]*k+'–'+m[3][1]*k+' ml';
- $('late').hidden=!s.q;
- [['qty','q'],['mix','m']].forEach(([id,p])=>[...$(id).children].forEach((b,i)=>b.setAttribute('aria-pressed',i===s[p])));
+ document.querySelectorAll('[data-v]').forEach(e=>e.textContent=e.dataset.v.split('|')[q]);
+ $('late').hidden=!q;
+ B.forEach((b,i)=>b.setAttribute('aria-pressed',i===q));
 };
-[['qty','q'],['mix','m']].forEach(([id,p])=>[...$(id).children].forEach((b,i)=>b.onclick=()=>{s[p]=i;draw();try{localStorage.setItem('brot',JSON.stringify(s))}catch(e){}}));
+B.forEach((b,i)=>b.onclick=()=>{q=i;draw();try{localStorage.setItem('brot',JSON.stringify({q}))}catch(e){}});
 draw();
 }
 </script>
